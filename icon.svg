@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#101c35"/>
+<path d="M100 190h312v210H100z" fill="#e9bd62" rx="24"/>
+<path d="M140 190l36-78h160l36 78" fill="none" stroke="#e9bd62" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 265h102M205 315h102" stroke="#101c35" stroke-width="22" stroke-linecap="round"/>
+<text x="256" y="455" font-family="Tahoma,Arial,sans-serif" font-size="66" font-weight="bold" text-anchor="middle" fill="#e9bd62">سوقي</text>
+</svg>
