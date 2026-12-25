@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سوقي في جيبي</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f7fb;
+      color: #172033;
+    }
+    header {
+      background: #101b35;
+      color: white;
+      padding: 22px 16px;
+    }
+    header h1 { margin: 0 0 8px; color: #f5bd55; }
+    header p { margin: 0; color: #d7deed; }
+    .search {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+    main { padding: 20px 15px; }
+    h2 { font-size: 20px; }
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .category {
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      min-width: 100px;
+      text-align: center;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .product {
+      background: white;
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 3px 12px #0000000d;
+    }
+    .product .photo {
+      background: #edf0f7;
+      height: 105px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-size: 40px;
+    }
+    .product h3 { font-size: 15px; }
+    .price { color: #b17b24; font-weight: bold; }
+    button {
+      background: #142747;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px;
+      width: 100%;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>سوقي في جيبي 🛍️</h1>
+  <p>كل ما تحتاجه... في مكان واحد</p>
+  <input class="search" placeholder="ابحث عن منتجك..." />
+</header>
+
+<main>
+  <h2>تسوق حسب الأقسام</h2>
+  <div class="categories">
+    <div class="category">📱 إلكترونيات</div>
+    <div class="category">👕 ملابس</div>
+    <div class="category">🏠 منزل</div>
+    <div class="category">⌚ إكسسوارات</div>
+  </div>
+
+  <h2>منتجات مميزة</h2>
+  <div class="products">
+    <div class="product">
+      <div class="photo">📱</div>
+      <h3>هاتف ذكي</h3>
+      <p class="price">السعر: 250,000</p>
+      <button>أضف إلى السلة</button>
+    </div>
+    <div class="product">
+      <div class="photo">🎧</div>
+      <h3>سماعة لاسلكية</h3>
+      <p class="price">السعر: 35,000</p>
+      <button>أضف إلى السلة</button>
+    </div>
+    <div class="product">
+      <div class="photo">⌚</div>
+      <h3>ساعة ذكية</h3>
+      <p class="price">السعر: 75,000</p>
+      <button>أضف إلى السلة</button>
+    </div>
+    <div class="product">
+      <div class="photo">🎒</div>
+      <h3>حقيبة عصرية</h3>
+      <p class="price">السعر: 20,000</p>
+      <button>أضف إلى السلة</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 سوقي في جيبي - جميع الحقوق محفوظة
+</footer>
+
+</body>
+</html>
