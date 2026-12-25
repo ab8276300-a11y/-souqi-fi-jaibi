@@ -23,15 +23,10 @@
  <div class="hero"><div><div class="eyebrow">بيع واشتري بكل سهولة</div><h1>كل السودان في سوق واحد</h1><p>من المنتجات اليومية للعقارات والسيارات والخدمات. اعرض تجارتك، اكتشف العروض، وتواصل مباشرة مع البائع.</p><div class="searchbox"><input id="search" placeholder="بتفتش عن شنو؟ اكتب اسم المنتج..." oninput="filterProducts()"><button onclick="filterProducts()">ابحث</button></div></div><div class="hero-art">🛍️</div></div>
  <div class="section-head"><div><h2>تسوّق حسب القسم</h2><p>اختار القسم المناسب وابدأ التصفح</p></div></div>
  <div class="categories">
-  <div class="cat"><div class="emoji">📱</div><strong>إلكترونيات</strong></div><div class="cat"><div class="emoji">🚗</div><strong>سيارات</strong></div><div class="cat"><div class="emoji">🏠</div><strong>عقارات</strong></div><div class="cat"><div class="emoji">👕</div><strong>ملابس</strong></div><div class="cat"><div class="emoji">🛋️</div><strong>أثاث</strong></div><div class="cat"><div class="emoji">🧺</div><strong>غذائيات</strong></div>
+  <button class="cat" onclick="filterByCategory('إلكترونيات')"><div class="emoji">📱</div><strong>إلكترونيات</strong></button><button class="cat" onclick="filterByCategory('سيارات')"><div class="emoji">🚗</div><strong>سيارات</strong></button><button class="cat" onclick="filterByCategory('عقارات')"><div class="emoji">🏠</div><strong>عقارات</strong></button><button class="cat" onclick="filterByCategory('ملابس')"><div class="emoji">👕</div><strong>ملابس</strong></button><button class="cat" onclick="filterByCategory('أثاث')"><div class="emoji">🛋️</div><strong>أثاث</strong></button><button class="cat" onclick="filterByCategory('غذائيات')"><div class="emoji">🧺</div><strong>غذائيات</strong></button>
  </div>
- <div class="section-head"><div><h2>أحدث المعروضات</h2><p>نماذج توضيحية لشكل المنتجات في السوق</p></div><div class="filters"><button class="chip active">الكل</button><button class="chip">الأحدث</button><button class="chip">حسب الولاية</button></div></div>
- <div class="products" id="products">
-  <article class="product"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700" alt="هاتف ذكي"><div class="product-body"><span class="tag">إلكترونيات</span><h3>هاتف ذكي - نموذج عرض</h3><div class="price">السعر بالجنيه السوداني</div><div class="meta"><span>📍 الخرطوم</span><span>بائع تجريبي</span></div><button class="contact" onclick="demoContact()">تواصل مع البائع</button></div></article>
-  <article class="product"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="ساعة"><div class="product-body"><span class="tag">إكسسوارات</span><h3>ساعة يد - نموذج عرض</h3><div class="price">السعر بالجنيه السوداني</div><div class="meta"><span>📍 أم درمان</span><span>بائع تجريبي</span></div><button class="contact" onclick="demoContact()">تواصل مع البائع</button></div></article>
-  <article class="product"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="أثاث"><div class="product-body"><span class="tag">أثاث منزلي</span><h3>أثاث منزلي - نموذج عرض</h3><div class="price">السعر بالجنيه السوداني</div><div class="meta"><span>📍 مدني</span><span>بائع تجريبي</span></div><button class="contact" onclick="demoContact()">تواصل مع البائع</button></div></article>
-  <article class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="حذاء"><div class="product-body"><span class="tag">ملابس وأزياء</span><h3>حذاء رياضي - نموذج عرض</h3><div class="price">السعر بالجنيه السوداني</div><div class="meta"><span>📍 بورتسودان</span><span>بائع تجريبي</span></div><button class="contact" onclick="demoContact()">تواصل مع البائع</button></div></article>
- </div><p class="demo-note">تنبيه: الصور والمنتجات أعلاه أمثلة شكلية فقط وليست إعلانات حقيقية أو أسعاراً فعلية.</p>
+ <div class="section-head"><div><h2>أحدث المعروضات</h2><p>إعلانات منشورة فعلياً من قاعدة بيانات السوق</p></div><div class="filters"><button class="chip active" id="filter-all" onclick="clearProductFilter()">كل المنتجات</button><button class="chip" id="filter-new" onclick="sortNewest()">الأحدث</button></div></div>
+ <div class="products" id="products"><div class="empty" style="grid-column:1/-1">جارٍ تحميل المنتجات المنشورة...</div></div><p class="demo-note">تظهر هنا المنتجات التي وافقت الإدارة على نشرها. لا نعرض إعلانات تجريبية على أنها منتجات حقيقية.</p>
  <div class="feature-strip"><div class="feature"><span>🏪</span><div><b>متجرك الخاص</b><small>صفحة تجمع منتجاتك وتعرّف العملاء بتجارتك.</small></div></div><div class="feature"><span>📣</span><div><b>انشر إعلانك</b><small>أضف منتجاتك وتابع رصيد منشوراتك.</small></div></div><div class="feature"><span>🤝</span><div><b>تواصل مباشر</b><small>اتفق مع البائع مباشرة على التفاصيل والتوصيل.</small></div></div></div>
 </section>
 <section id="auth-box" class="auth hidden"><h2 id="auth-title">تسجيل الدخول</h2><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><div id="password-wrap"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="new-password" placeholder="كلمة المرور"></div><div id="otp-wrap" class="hidden"><label for="otp-code">رمز التحقق المرسل إلى بريدك (6 أرقام)</label><input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><button id="auth-submit" class="btn-gold" style="width:100%" onclick="submitAuth()">متابعة</button><button id="otp-resend" class="tab hidden" style="width:100%;margin-top:8px" onclick="resendOtp()">إعادة إرسال الرمز</button><p id="auth-message" class="muted" aria-live="polite"></p><button class="tab" onclick="hideAuth()">رجوع للسوق</button></section>
@@ -72,8 +67,41 @@ function showProfile(){document.getElementById("store").classList.add("hidden");
 function openTab(tab){["subscriptions","my-products","payment"].forEach(id=>{document.getElementById(id).classList.toggle("hidden",id!==tab);const key=id==="my-products"?"products":id==="payment"?"payment":"subscriptions";document.getElementById("tab-"+key).classList.toggle("active",id===tab)})}
 function choosePlan(plan){document.getElementById("selected-plan").value=plan;openTab("payment")}
 async function logout(){await db.auth.signOut();await refreshSession()}
-function filterProducts(){const value=document.getElementById("search").value.toLowerCase();document.querySelectorAll(".product").forEach(card=>card.style.display=card.textContent.toLowerCase().includes(value)?"":"none")}
-function demoContact(){alert("هذه بطاقة تجريبية. ستعمل وسائل التواصل بعد ربط المنتجات الحقيقية بحسابات البائعين.")}
-db.auth.onAuthStateChange(()=>refreshSession());refreshSession();
+let loadedProducts=[];
+let activeProductFilter="";
+let newestFirst=true;
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function formatPrice(value){return new Intl.NumberFormat("ar-SD").format(Number(value)||0)+" ج.س";}
+function renderProducts(){
+ const term=document.getElementById("search").value.trim().toLowerCase();
+ let rows=loadedProducts.filter(p=>{
+  const hay=[p.name,p.description].join(" ").toLowerCase();
+  return hay.includes(term)&&(!activeProductFilter||hay.includes(activeProductFilter.toLowerCase()));
+ });
+ if(newestFirst)rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ const root=document.getElementById("products");
+ if(!rows.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">'+(loadedProducts.length?'لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى.':'لا توجد منتجات منشورة حالياً. كن أول من يضيف إعلاناً بعد تفعيل حسابك.')+'</div>';return;}
+ root.innerHTML=rows.map(p=>{
+  const image=p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'<div style="height:165px;display:grid;place-items:center;background:#edf1f6;font-size:48px">🛍️</div>';
+  return '<article class="product">'+image+'<div class="product-body"><span class="tag">إعلان منشور</span><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><p class="muted">'+escapeHtml(p.description||"لا يوجد وصف إضافي.")+'</p><div class="meta"><span>🇸🇩 السوق السوداني</span><span>منشور</span></div></div></article>';
+ }).join("");
+}
+async function loadProducts(){
+ const root=document.getElementById("products");
+ try{
+  const {data,error}=await db.from("products").select("id,name,description,price_sdg,image_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(60);
+  if(error)throw error;
+  loadedProducts=data||[];
+  renderProducts();
+ }catch(error){
+  root.innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل المنتجات حالياً. حاول تحديث الصفحة لاحقاً.</div>';
+  console.error("loadProducts:",error);
+ }
+}
+function filterProducts(){renderProducts();}
+function filterByCategory(category){activeProductFilter=category;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});}
+function clearProductFilter(){activeProductFilter="";newestFirst=false;document.getElementById("search").value="";document.getElementById("filter-all").classList.add("active");document.getElementById("filter-new").classList.remove("active");renderProducts();}
+function sortNewest(){activeProductFilter="";newestFirst=true;document.getElementById("filter-new").classList.add("active");document.getElementById("filter-all").classList.remove("active");renderProducts();}
+db.auth.onAuthStateChange(()=>refreshSession());refreshSession();loadProducts();
 </script>
 </body></html>
