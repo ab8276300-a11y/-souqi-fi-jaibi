@@ -39,7 +39,21 @@
   <div class="plan"><h3>6 أشهر</h3><div class="price">48,000 جنيه</div><p>30 منشوراً شهرياً لمدة 6 أشهر · خصم 20%</p><button onclick="choosePlan('باقة 6 أشهر - 48,000 جنيه')">اختيار الباقة</button></div>
   <div class="plan"><h3>السنوية</h3><div class="price">84,000 جنيه</div><p>30 منشوراً شهرياً لمدة سنة · خصم 30%</p><button onclick="choosePlan('الباقة السنوية - 84,000 جنيه')">اختيار الباقة</button></div>
  </div><p class="muted">رصيد المنشورات المجاني المقترح: 5 منشورات مرة واحدة للحساب، ويحتاج إلى تفعيل وربط بقاعدة البيانات.</p></div>
- <div id="my-products" class="panel hidden"><h3>منتجاتي ومنشوراتي</h3><div class="empty">لم يتم ربط قائمة المنتجات ورصيد المنشورات بقاعدة البيانات بعد.<br>ستظهر هنا إعلاناتك وحالة كل إعلان بعد تنفيذ الربط.</div></div>
+ <div id="my-products" class="panel hidden">
+ <div class="profile-head"><div><h3>منتجاتي ومنشوراتي</h3><p class="muted">أضف إعلانك، وسيبقى قيد المراجعة حتى توافق الإدارة على نشره.</p></div><button class="btn-gold" onclick="toggleProductForm(true)">＋ إضافة منتج</button></div>
+ <form id="product-form" class="hidden" onsubmit="createProduct(event)" style="background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0">
+  <h3>إضافة منتج جديد</h3>
+  <div class="form-grid">
+   <div class="field full"><label for="product-name">اسم المنتج *</label><input id="product-name" maxlength="120" required placeholder="مثال: هاتف سامسونج"></div>
+   <div class="field full"><label for="product-description">وصف المنتج</label><textarea id="product-description" maxlength="2000" placeholder="اكتب حالة المنتج ومواصفاته..."></textarea></div>
+   <div class="field"><label for="product-price">السعر بالجنيه السوداني *</label><input id="product-price" type="number" min="1" step="1" required placeholder="مثال: 150000"></div>
+   <div class="field"><label for="product-image">صورة المنتج (JPG / PNG / WebP، حتى 5MB)</label><input id="product-image" type="file" accept="image/jpeg,image/png,image/webp"></div>
+  </div>
+  <p id="product-message" class="muted" aria-live="polite"></p>
+  <div class="actions"><button id="product-submit" class="btn-gold" type="submit">إرسال للمراجعة</button><button type="button" class="tab" onclick="toggleProductForm(false)">إلغاء</button></div>
+ </form>
+ <div id="my-products-list" class="empty">جارٍ تحميل منتجاتك...</div>
+</div>
  <div id="payment" class="panel hidden"><h3>طلب اشتراك وتحويل يدوي</h3><div class="notice">اختر الباقة، ثم استخدم وسيلة الدفع التي تعتمدها الإدارة، وأرسل بيانات التحويل وإثبات الدفع. لا يتم تفعيل الاشتراك تلقائياً؛ الإدارة تراجع الطلب أولاً.</div><div class="form-grid" style="margin-top:15px">
   <div class="field full"><label>الباقة المختارة</label><input id="selected-plan" placeholder="اختر الباقة من صفحة الاشتراكات" readonly></div>
   <div class="field"><label>وسيلة الدفع</label><select id="payment-method"><option value="">تُحدد وسائل الدفع من الإدارة</option></select></div>
@@ -63,10 +77,56 @@ async function verifyEmailOtp(){const message=document.getElementById("auth-mess
 async function resendOtp(){const message=document.getElementById("auth-message");if(!pendingOtpEmail||!otpPurpose)return;message.textContent="جارٍ إعادة إرسال الرمز...";try{const result=otpPurpose==="signup"?await db.auth.resend({type:"signup",email:pendingOtpEmail}):await db.auth.signInWithOtp({email:pendingOtpEmail,options:{shouldCreateUser:false}});if(result.error)throw result.error;message.textContent="تم طلب إرسال رمز جديد. تحقق من بريدك."; }catch(error){message.textContent=error.message||"تعذرت إعادة الإرسال. حاول لاحقاً."}}
 
 async function refreshSession(){const {data}=await db.auth.getSession(),user=data.session?.user;document.getElementById("guest-actions").classList.toggle("hidden",!!user);document.getElementById("user-actions").classList.toggle("hidden",!user);document.getElementById("auth-box").classList.add("hidden");document.getElementById("user-email").textContent=user?.email||"";document.getElementById("profile").classList.add("hidden");document.getElementById("store").classList.remove("hidden")}
-function showProfile(){document.getElementById("store").classList.add("hidden");document.getElementById("auth-box").classList.add("hidden");document.getElementById("profile").classList.remove("hidden");openTab("subscriptions")}
+function showProfile(){document.getElementById("store").classList.add("hidden");document.getElementById("auth-box").classList.add("hidden");document.getElementById("profile").classList.remove("hidden");openTab("subscriptions");loadMyProducts()}
 function openTab(tab){["subscriptions","my-products","payment"].forEach(id=>{document.getElementById(id).classList.toggle("hidden",id!==tab);const key=id==="my-products"?"products":id==="payment"?"payment":"subscriptions";document.getElementById("tab-"+key).classList.toggle("active",id===tab)})}
 function choosePlan(plan){document.getElementById("selected-plan").value=plan;openTab("payment")}
 async function logout(){await db.auth.signOut();await refreshSession()}
+function toggleProductForm(show){document.getElementById("product-form").classList.toggle("hidden",!show);if(show)document.getElementById("product-name").focus();}
+async function loadMyProducts(){
+ const root=document.getElementById("my-products-list");
+ const {data:sessionData}=await db.auth.getSession();
+ const user=sessionData.session?.user;
+ if(!user){root.textContent="سجّل الدخول أولاً لعرض منتجاتك.";return;}
+ root.textContent="جارٍ تحميل منتجاتك...";
+ const {data,error}=await db.from("products").select("id,name,description,price_sdg,image_url,status,created_at").eq("seller_id",user.id).order("created_at",{ascending:false}).limit(100);
+ if(error){root.textContent="تعذر تحميل المنتجات: "+error.message;return;}
+ if(!data?.length){root.innerHTML='<div class="empty">لم تضف أي منتج بعد. اضغط «إضافة منتج» لبدء أول إعلان.</div>';return;}
+ root.innerHTML='<div class="products">'+data.map(p=>'<article class="product">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div style="height:120px;display:grid;place-items:center;background:#edf1f6;font-size:42px">🛍️</div>')+'<div class="product-body"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><span class="tag">'+(p.status==="published"?"منشور":p.status==="rejected"?"مرفوض":"قيد المراجعة")+'</span></div></article>').join("")+'</div>';
+}
+async function createProduct(event){
+ event.preventDefault();
+ const message=document.getElementById("product-message"),button=document.getElementById("product-submit");
+ const name=document.getElementById("product-name").value.trim();
+ const description=document.getElementById("product-description").value.trim();
+ const price=Number(document.getElementById("product-price").value);
+ const file=document.getElementById("product-image").files[0];
+ const {data:sessionData}=await db.auth.getSession(),user=sessionData.session?.user;
+ if(!user){message.textContent="انتهت جلسة الدخول. سجّل الدخول من جديد.";return;}
+ if(!name||!Number.isSafeInteger(price)||price<1){message.textContent="أدخل اسم المنتج وسعراً صحيحاً.";return;}
+ if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)){message.textContent="الصورة يجب أن تكون JPG أو PNG أو WebP وبحجم لا يتجاوز 5MB.";return;}
+ button.disabled=true;message.textContent="جارٍ إرسال المنتج...";
+ let imageUrl=null,uploadedPath=null;
+ try{
+  const {data:seller,error:sellerError}=await db.from("sellers").select("id").eq("id",user.id).maybeSingle();
+  if(sellerError)throw sellerError;
+  if(!seller){throw new Error("حسابك لم يُجهّز للنشر بعد. نحتاج أولاً إلى تفعيل ملف البائع في قاعدة البيانات.");}
+  if(file){
+   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+   uploadedPath=user.id+"/"+crypto.randomUUID()+"."+ext;
+   const {error:uploadError}=await db.storage.from("product-images").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   imageUrl=db.storage.from("product-images").getPublicUrl(uploadedPath).data.publicUrl;
+  }
+  const {error}=await db.from("products").insert({seller_id:user.id,name,description,price_sdg:price,image_url:imageUrl,status:"pending"});
+  if(error)throw error;
+  document.getElementById("product-form").reset();
+  message.textContent="تم إرسال إعلانك للمراجعة. لن يظهر في السوق إلا بعد موافقة الإدارة.";
+  await loadMyProducts();
+ }catch(error){
+  if(uploadedPath)await db.storage.from("product-images").remove([uploadedPath]);
+  message.textContent=error.message||"تعذر إرسال المنتج. حاول مرة أخرى.";
+ }finally{button.disabled=false;}
+}
 let loadedProducts=[];
 let activeProductFilter="";
 let newestFirst=true;
