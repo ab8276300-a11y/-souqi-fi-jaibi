@@ -79,7 +79,7 @@ async function loadProfile(){const message=document.getElementById("profile-mess
 async function saveProfile(event){event.preventDefault();if(!requireDatabase("profile-message"))return;const button=document.getElementById("profile-save"),message=document.getElementById("profile-message");const displayName=document.getElementById("profile-name").value.trim(),phone=document.getElementById("profile-phone").value.trim();const {data:sessionData}=await db.auth.getSession();const user=sessionData.session?.user;if(!user){message.textContent="انتهت جلسة الدخول. سجّل الدخول من جديد.";return}if(displayName.length>100||phone.length>30){message.textContent="تحقق من طول الاسم ورقم الهاتف.";return}button.disabled=true;message.textContent="جارٍ حفظ التعديلات...";try{const {error}=await db.from("profiles").update({display_name:displayName,phone:phone||null}).eq("id",user.id);if(error)throw error;message.textContent="تم حفظ بياناتك بنجاح."}catch(error){message.textContent=error.message||"تعذر حفظ البيانات. حاول مرة أخرى."}finally{button.disabled=false}}
 function openTab(tab){
  ["subscriptions","my-products","payment","profile-details"].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle("hidden",id!==tab);});
- ["subscriptions","my-products","payment"].forEach(id=>{const b=document.getElementById("tab-"+id);if(b)b.classList.toggle("active",id===tab);});
+ ["subscriptions","my-products","payment","admin"].forEach(id=>{const b=document.getElementById("tab-"+id);if(b)b.classList.toggle("active",id===tab);});
  if(tab==="my-products"){loadMyProducts();loadQuota();}
  if(tab==="subscriptions")loadPlans();
  if(tab==="payment"){loadPlans();loadPaymentMethods();loadMyPayments();}
@@ -155,6 +155,46 @@ async function submitPayment(){const msg=document.getElementById("payment-messag
 async function loadMyPayments(){const root=document.getElementById("my-payments"),{data:s}=await db.auth.getSession(),u=s.session?.user;if(!u)return;const {data,error}=await db.from("payment_requests").select("amount_sdg,status,created_at,plan_id").eq("seller_id",u.id).order("created_at",{ascending:false}).limit(20);if(error){root.textContent="تعذر تحميل طلبات الدفع.";return;}root.innerHTML='<h4>طلبات الدفع</h4>'+((data||[]).map(p=>'<p class="muted">'+escapeHtml(p.plan_id||"باقة")+' · '+formatPrice(p.amount_sdg)+' · '+(p.status==="approved"?"مقبول":p.status==="rejected"?"مرفوض":"قيد المراجعة")+'</p>').join("")||'<p class="muted">لا توجد طلبات سابقة.</p>');}
 function openProduct(id){const p=loadedProducts.find(x=>x.id===id);if(!p)return;const phone=String(p.contact_phone||"").replace(/[^0-9]/g,"");const contact=phone?'<a class="detail-contact" href="https://wa.me/'+(phone.startsWith("0")?"249"+phone.slice(1):phone)+'" target="_blank" rel="noopener">تواصل عبر واتساب</a>':'<p class="muted">لم يضف المعلن رقم تواصل.</p>';const img=p.image_url?'<img class="detail-image" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':"";document.getElementById("detail-content").innerHTML=img+'<span class="tag">'+escapeHtml(p.category||"إعلان")+'</span><h2 id="detail-title">'+escapeHtml(p.name)+'</h2><div class="price">'+formatPrice(p.price_sdg)+'</div><p class="muted">'+escapeHtml(p.description||"لا يوجد وصف إضافي.")+'</p><p class="muted">الموقع: '+escapeHtml(p.city||"السودان")+' · الحالة: '+escapeHtml(p.item_condition||"غير محدد")+'</p>'+contact;document.getElementById("product-detail").classList.remove("hidden");}
 function closeProduct(){document.getElementById("product-detail").classList.add("hidden");}
+
+
+function renderPaymentInstructions(){
+ const m=(window.paymentMethodsCache||[]).find(x=>x.code===document.getElementById("payment-method").value),el=document.getElementById("payment-instructions");
+ if(!el)return;
+ if(!m){el.textContent="لا توجد وسيلة دفع متاحة حالياً.";return;}
+ el.innerHTML="<b>"+escapeHtml(m.name)+"</b><br>رقم الحساب / التحويل: <b>"+escapeHtml(m.account_number)+"</b><br>اسم المستفيد: <b>"+escapeHtml(m.account_holder)+"</b><br><small>حوّل قيمة الباقة ثم أرفق صورة الإيصال أو ملف PDF.</small>";
+}
+async function loadAdminPayments(){
+ const root=document.getElementById("admin-payments"),stats=document.getElementById("admin-stats");
+ if(!root||!db)return;
+ root.innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
+ const {data:sessionData}=await db.auth.getSession(),user=sessionData.session?.user;
+ if(!user){root.textContent="سجّل الدخول بحساب المدير.";return;}
+ const {data:adminRow,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(adminError||!adminRow){root.innerHTML='<div class="empty">هذه الصفحة مخصصة للمدير فقط.</div>';return;}
+ const {data,error}=await db.from("payment_requests").select("id,seller_id,amount_sdg,status,created_at,proof_path,plan_id,payment_method_code,sellers(full_name,phone),subscription_plans(name,duration_months),payment_methods(name,account_number,account_holder)").order("created_at",{ascending:false}).limit(100);
+ if(error){root.innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escapeHtml(error.message)+'</div>';return;}
+ const rows=data||[],pending=rows.filter(x=>x.status==="pending").length,approved=rows.filter(x=>x.status==="approved").length;
+ stats.innerHTML='<div class="feature"><div><b>'+rows.length+'</b><small>كل الطلبات</small></div></div><div class="feature"><div><b>'+pending+'</b><small>بانتظار المراجعة</small></div></div><div class="feature"><div><b>'+approved+'</b><small>طلبات مقبولة</small></div></div>';
+ if(!rows.length){root.innerHTML='<div class="empty">لا توجد طلبات دفع حتى الآن.</div>';return;}
+ root.innerHTML=rows.map(x=>'<article class="admin-card" id="payment-'+x.id+'"><div class="profile-head"><b>'+escapeHtml(x.sellers?.full_name||"مستخدم")+'</b><span class="tag">'+(x.status==="pending"?"قيد المراجعة":x.status==="approved"?"مقبول":"مرفوض")+'</span></div><p class="muted">الباقة: '+escapeHtml(x.subscription_plans?.name||x.plan_id||"—")+' · المبلغ: '+formatPrice(x.amount_sdg)+'</p><p class="muted">وسيلة الدفع: '+escapeHtml(x.payment_methods?.name||x.payment_method_code||"—")+' · الهاتف: '+escapeHtml(x.sellers?.phone||"غير مسجل")+'</p><p class="muted">التاريخ: '+new Date(x.created_at).toLocaleString("ar-SD")+'</p><div id="proof-'+x.id+'" class="muted">جارٍ تجهيز رابط الإيصال...</div>'+(x.status==="pending"?'<div class="admin-actions"><button class="btn-approve" onclick="reviewPayment(\''+x.id+'\',\'approved\')">قبول وتفعيل الاشتراك</button><button class="btn-reject" onclick="reviewPayment(\''+x.id+'\',\'rejected\')">رفض الطلب</button></div>':"")+'</article>').join("");
+ for(const x of rows){
+  if(!x.proof_path)continue;
+  const {data:link,error:linkError}=await db.storage.from("payment-proofs").createSignedUrl(x.proof_path,900);
+  const target=document.getElementById("proof-"+x.id);
+  if(target)target.innerHTML=linkError?"تعذر فتح الإيصال":'<a href="'+escapeHtml(link.signedUrl)+'" target="_blank" rel="noopener">عرض إيصال الدفع (رابط آمن مؤقت)</a>';
+ }
+}
+async function reviewPayment(id,decision){
+ if(!confirm(decision==="approved"?"تأكيد قبول الدفع وتفعيل الاشتراك؟":"تأكيد رفض طلب الدفع؟"))return;
+ const {data,error}=await db.rpc("admin_review_payment_request",{p_request_id:id,p_decision:decision});
+ if(error){alert(error.message||"تعذرت مراجعة الطلب.");return;}
+ alert(decision==="approved"?"تم قبول الدفع وتفعيل الاشتراك.":"تم رفض طلب الدفع.");
+ await loadAdminPayments();
+}
+function goHome(){hideAuth();hideProfile();document.getElementById("store").scrollIntoView({behavior:"smooth"});}
+function focusSearch(){goHome();setTimeout(()=>document.getElementById("search").focus(),150);}
+function goPublish(){db.auth.getSession().then(({data})=>{if(!data.session?.user){showAuth("login");return;}showProfile().then(()=>{toggleProductForm(true);document.getElementById("product-form").scrollIntoView({behavior:"smooth"});});});}
+function goAccount(){db.auth.getSession().then(({data})=>data.session?.user?showProfile():showAuth("login"));}
 
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Service worker:", error))); }
 </script>
