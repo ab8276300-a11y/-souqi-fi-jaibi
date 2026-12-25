@@ -15,6 +15,7 @@ on:
       - 'icon-192.png'
       - 'icon-512.png'
       - 'package.json'
+      - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
 
@@ -46,9 +47,11 @@ jobs:
         run: |
           set -e
           mkdir -p www
-          cp index.html script.js style.css manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
           echo "Files included in Android package:"
           ls -la www
+          test -s www/supabase.js
 
       - name: Generate Android project
         run: npx cap add android
