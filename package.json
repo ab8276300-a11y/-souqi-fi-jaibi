@@ -4,12 +4,13 @@
   "private": true,
   "description": "Souqi Fi Jaibi Sudanese marketplace Android wrapper",
   "scripts": {
-    "android:prepare": "mkdir -p www && cp index.html www/index.html && npx cap sync android",
+    "android:prepare": "mkdir -p www && cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/ && cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js && npx cap sync android",
     "android:debug": "cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "6.2.1",
-    "@capacitor/core": "6.2.1"
+    "@capacitor/core": "6.2.1",
+    "@supabase/supabase-js": "2.49.1"
   },
   "devDependencies": {
     "@capacitor/cli": "6.2.1"
