@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c35">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سوقي في جيبي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>سوقي في جيبي | السوق السوداني</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -151,5 +156,6 @@ function filterByCategory(category){activeProductFilter=category;document.getEle
 function clearProductFilter(){activeProductFilter="";newestFirst=false;document.getElementById("search").value="";document.getElementById("filter-all").classList.add("active");document.getElementById("filter-new").classList.remove("active");renderProducts();}
 function sortNewest(){activeProductFilter="";newestFirst=true;document.getElementById("filter-new").classList.add("active");document.getElementById("filter-all").classList.remove("active");renderProducts();}
 db.auth.onAuthStateChange(()=>refreshSession());refreshSession();loadProducts();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Service worker:", error))); }
 </script>
 </body></html>
