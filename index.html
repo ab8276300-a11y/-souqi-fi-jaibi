@@ -31,35 +31,20 @@
 </section>
 <section id="auth-box" class="auth hidden"><h2 id="auth-title">تسجيل الدخول</h2><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><div id="password-wrap"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="new-password" placeholder="كلمة المرور"></div><div id="otp-wrap" class="hidden"><label for="otp-code">رمز التحقق المرسل إلى بريدك (6 أرقام)</label><input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><button id="auth-submit" class="btn-gold" style="width:100%" onclick="submitAuth()">متابعة</button><button id="otp-resend" class="tab hidden" style="width:100%;margin-top:8px" onclick="resendOtp()">إعادة إرسال الرمز</button><p id="auth-message" class="muted" aria-live="polite"></p><button class="tab" onclick="hideAuth()">رجوع للسوق</button></section>
 <section id="profile" class="profile hidden">
- <div class="profile-head"><div><h2>لوحة البائع</h2><p class="muted" id="user-email"></p></div><span class="status">حساب بائع</span></div>
- <div class="tabs"><button class="tab active" id="tab-subscriptions" onclick="openTab('subscriptions')">باقاتي واشتراكاتي</button><button class="tab" id="tab-products" onclick="openTab('my-products')">منتجاتي ومنشوراتي</button><button class="tab" id="tab-payment" onclick="openTab('payment')">الدفع وطلب اشتراك</button></div>
- <div id="subscriptions" class="panel"><h3>باقات البائعين</h3><div class="notice">تفعيل أي باقة يتم بعد مراجعة الإدارة لطلب الدفع. الأسعار التالية هي الباقات المعروضة حالياً في المشروع.</div><div class="plans" style="margin-top:15px">
-  <div class="plan"><h3>الشهرية</h3><div class="price">10,000 جنيه</div><p>30 منشوراً خلال شهر</p><button onclick="choosePlan('الباقة الشهرية - 10,000 جنيه')">اختيار الباقة</button></div>
-  <div class="plan"><h3>3 أشهر</h3><div class="price">27,000 جنيه</div><p>30 منشوراً شهرياً لمدة 3 أشهر · خصم 10%</p><button onclick="choosePlan('باقة 3 أشهر - 27,000 جنيه')">اختيار الباقة</button></div>
-  <div class="plan"><h3>6 أشهر</h3><div class="price">48,000 جنيه</div><p>30 منشوراً شهرياً لمدة 6 أشهر · خصم 20%</p><button onclick="choosePlan('باقة 6 أشهر - 48,000 جنيه')">اختيار الباقة</button></div>
-  <div class="plan"><h3>السنوية</h3><div class="price">84,000 جنيه</div><p>30 منشوراً شهرياً لمدة سنة · خصم 30%</p><button onclick="choosePlan('الباقة السنوية - 84,000 جنيه')">اختيار الباقة</button></div>
- </div><p class="muted">رصيد المنشورات المجاني المقترح: 5 منشورات مرة واحدة للحساب، ويحتاج إلى تفعيل وربط بقاعدة البيانات.</p></div>
- <div id="my-products" class="panel hidden">
- <div class="profile-head"><div><h3>منتجاتي ومنشوراتي</h3><p class="muted">أضف إعلانك، وسيبقى قيد المراجعة حتى توافق الإدارة على نشره.</p></div><button class="btn-gold" onclick="toggleProductForm(true)">＋ إضافة منتج</button></div>
- <form id="product-form" class="hidden" onsubmit="createProduct(event)" style="background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0">
-  <h3>إضافة منتج جديد</h3>
-  <div class="form-grid">
-   <div class="field full"><label for="product-name">اسم المنتج *</label><input id="product-name" maxlength="120" required placeholder="مثال: هاتف سامسونج"></div>
-   <div class="field full"><label for="product-description">وصف المنتج</label><textarea id="product-description" maxlength="2000" placeholder="اكتب حالة المنتج ومواصفاته..."></textarea></div>
-   <div class="field"><label for="product-price">السعر بالجنيه السوداني *</label><input id="product-price" type="number" min="1" step="1" required placeholder="مثال: 150000"></div>
-   <div class="field"><label for="product-image">صورة المنتج (JPG / PNG / WebP، حتى 5MB)</label><input id="product-image" type="file" accept="image/jpeg,image/png,image/webp"></div>
-  </div>
-  <p id="product-message" class="muted" aria-live="polite"></p>
-  <div class="actions"><button id="product-submit" class="btn-gold" type="submit">إرسال للمراجعة</button><button type="button" class="tab" onclick="toggleProductForm(false)">إلغاء</button></div>
- </form>
- <div id="my-products-list" class="empty">جارٍ تحميل منتجاتك...</div>
-</div>
- <div id="payment" class="panel hidden"><h3>طلب اشتراك وتحويل يدوي</h3><div class="notice">اختر الباقة، ثم استخدم وسيلة الدفع التي تعتمدها الإدارة، وأرسل بيانات التحويل وإثبات الدفع. لا يتم تفعيل الاشتراك تلقائياً؛ الإدارة تراجع الطلب أولاً.</div><div class="form-grid" style="margin-top:15px">
-  <div class="field full"><label>الباقة المختارة</label><input id="selected-plan" placeholder="اختر الباقة من صفحة الاشتراكات" readonly></div>
-  <div class="field"><label>وسيلة الدفع</label><select id="payment-method"><option value="">تُحدد وسائل الدفع من الإدارة</option></select></div>
-  <div class="field"><label>رقم العملية / مرجع التحويل</label><input id="transfer-ref" placeholder="أدخل رقم المرجع إن وجد"></div>
-  <div class="field full"><label>ملاحظات إضافية</label><textarea id="payment-notes" placeholder="اكتب أي تفاصيل تساعد الإدارة في مراجعة التحويل"></textarea></div>
- </div><p class="muted">واجهة رفع الإيصال وإرسال الطلب ستُفعّل بعد تحديد وسائل الدفع وتجهيز التخزين الآمن وربط قاعدة البيانات.</p><div class="notice">تنبيه أمان: لا ترسل كلمة المرور أو الرقم السري أو رمز التحقق لأي شخص. لا ترفع إيصالاً يحتوي معلومات حساسة غير لازمة.</div></div>
+ <div class="profile-head"><div><h2>ملفي الشخصي</h2><p class="muted" id="user-email"></p></div><span class="status">مستخدم</span></div>
+ <div class="panel" style="margin-top:18px">
+  <h3>بياناتي</h3>
+  <p class="muted">يمكنك تحديث الاسم الظاهر ورقم الهاتف. بريدك الإلكتروني مرتبط بحسابك ولا يظهر للمستخدمين الآخرين.</p>
+  <form id="profile-form" onsubmit="saveProfile(event)">
+   <div class="form-grid">
+    <div class="field full"><label for="profile-name">الاسم الظاهر</label><input id="profile-name" type="text" maxlength="100" autocomplete="name" placeholder="اكتب اسمك"></div>
+    <div class="field full"><label for="profile-phone">رقم الهاتف</label><input id="profile-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="مثال: 09xxxxxxxx"></div>
+   </div>
+   <p id="profile-message" class="muted" aria-live="polite"></p>
+   <div class="actions"><button id="profile-save" class="btn-gold" type="submit">حفظ التعديلات</button><button type="button" class="tab" onclick="hideProfile()">العودة إلى السوق</button></div>
+  </form>
+ </div>
+ <div class="notice" style="margin-top:16px">يمكنك تصفح السوق دون اشتراك. إعداد النشر والاشتراكات سيكون منفصلاً عندما نصل إليه.</div>
 </section>
 </main>
 <footer>سوقي في جيبي © جميع الحقوق محفوظة · <a href="https://wa.me/249113031395">تواصل معنا عبر واتساب</a></footer>
@@ -77,7 +62,10 @@ async function verifyEmailOtp(){const message=document.getElementById("auth-mess
 async function resendOtp(){const message=document.getElementById("auth-message");if(!pendingOtpEmail||!otpPurpose)return;message.textContent="جارٍ إعادة إرسال الرمز...";try{const result=otpPurpose==="signup"?await db.auth.resend({type:"signup",email:pendingOtpEmail}):await db.auth.signInWithOtp({email:pendingOtpEmail,options:{shouldCreateUser:false}});if(result.error)throw result.error;message.textContent="تم طلب إرسال رمز جديد. تحقق من بريدك."; }catch(error){message.textContent=error.message||"تعذرت إعادة الإرسال. حاول لاحقاً."}}
 
 async function refreshSession(){const {data}=await db.auth.getSession(),user=data.session?.user;document.getElementById("guest-actions").classList.toggle("hidden",!!user);document.getElementById("user-actions").classList.toggle("hidden",!user);document.getElementById("auth-box").classList.add("hidden");document.getElementById("user-email").textContent=user?.email||"";document.getElementById("profile").classList.add("hidden");document.getElementById("store").classList.remove("hidden")}
-function showProfile(){document.getElementById("store").classList.add("hidden");document.getElementById("auth-box").classList.add("hidden");document.getElementById("profile").classList.remove("hidden");openTab("subscriptions");loadMyProducts()}
+async function showProfile(){document.getElementById("store").classList.add("hidden");document.getElementById("auth-box").classList.add("hidden");document.getElementById("profile").classList.remove("hidden");await loadProfile()}
+function hideProfile(){document.getElementById("profile").classList.add("hidden");document.getElementById("store").classList.remove("hidden")}
+async function loadProfile(){const message=document.getElementById("profile-message");message.textContent="جارٍ تحميل بياناتك...";const {data:sessionData}=await db.auth.getSession();const user=sessionData.session?.user;if(!user){message.textContent="سجّل الدخول أولاً.";return}document.getElementById("user-email").textContent=user.email||"";const {data,error}=await db.from("profiles").select("display_name,phone").eq("id",user.id).maybeSingle();if(error){message.textContent="تعذر تحميل الملف الشخصي: "+error.message;return}document.getElementById("profile-name").value=data?.display_name||"";document.getElementById("profile-phone").value=data?.phone||"";message.textContent=""}
+async function saveProfile(event){event.preventDefault();const button=document.getElementById("profile-save"),message=document.getElementById("profile-message");const displayName=document.getElementById("profile-name").value.trim(),phone=document.getElementById("profile-phone").value.trim();const {data:sessionData}=await db.auth.getSession();const user=sessionData.session?.user;if(!user){message.textContent="انتهت جلسة الدخول. سجّل الدخول من جديد.";return}if(displayName.length>100||phone.length>30){message.textContent="تحقق من طول الاسم ورقم الهاتف.";return}button.disabled=true;message.textContent="جارٍ حفظ التعديلات...";try{const {error}=await db.from("profiles").update({display_name:displayName,phone:phone||null}).eq("id",user.id);if(error)throw error;message.textContent="تم حفظ بياناتك بنجاح."}catch(error){message.textContent=error.message||"تعذر حفظ البيانات. حاول مرة أخرى."}finally{button.disabled=false}}
 function openTab(tab){["subscriptions","my-products","payment"].forEach(id=>{document.getElementById(id).classList.toggle("hidden",id!==tab);const key=id==="my-products"?"products":id==="payment"?"payment":"subscriptions";document.getElementById("tab-"+key).classList.toggle("active",id===tab)})}
 function choosePlan(plan){document.getElementById("selected-plan").value=plan;openTab("payment")}
 async function logout(){await db.auth.signOut();await refreshSession()}
