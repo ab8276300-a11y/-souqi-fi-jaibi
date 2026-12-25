@@ -1,134 +1,262 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سوقي في جيبي</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f6f7fb;
-      color: #172033;
-    }
-    header {
-      background: #101b35;
-      color: white;
-      padding: 22px 16px;
-    }
-    header h1 { margin: 0 0 8px; color: #f5bd55; }
-    header p { margin: 0; color: #d7deed; }
-    .search {
-      margin-top: 18px;
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      font-size: 15px;
-    }
-    main { padding: 20px 15px; }
-    h2 { font-size: 20px; }
-    .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-    }
-    .category {
-      background: white;
-      padding: 14px;
-      border-radius: 12px;
-      min-width: 100px;
-      text-align: center;
-      box-shadow: 0 2px 8px #0000000d;
-    }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .product {
-      background: white;
-      border-radius: 14px;
-      padding: 15px;
-      box-shadow: 0 3px 12px #0000000d;
-    }
-    .product .photo {
-      background: #edf0f7;
-      height: 105px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      font-size: 40px;
-    }
-    .product h3 { font-size: 15px; }
-    .price { color: #b17b24; font-weight: bold; }
-    button {
-      background: #142747;
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      padding: 11px;
-      width: 100%;
-      font-size: 14px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f7fb;color:#17233d}
+    header{background:#102747;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    header h2{margin:0;color:#f2c66d}
+    button{border:0;border-radius:9px;padding:11px 17px;cursor:pointer;font-size:15px}
+    .primary{background:#dcae50;color:#17233d;font-weight:bold}
+    .light{background:white;color:#102747}
+    .container{max-width:1050px;margin:25px auto;padding:0 16px}
+    .hero{background:#17385e;color:white;border-radius:16px;padding:35px 22px;text-align:center}
+    .hero h1{color:#f2c66d}
+    .search{width:100%;padding:14px;border:1px solid #d5dce7;border-radius:10px;margin:22px 0;font-size:16px}
+    .products,.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+    .card{background:white;border:1px solid #e4e9f1;border-radius:13px;padding:18px}
+    .card h3{margin-top:0}
+    .muted{color:#69778d;line-height:1.8}
+    .hidden{display:none!important}
+    .profile{background:white;border-radius:15px;padding:20px;margin-top:22px;border:1px solid #e2e8f0}
+    .profile-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    .tab{background:#edf1f6;color:#243750}
+    .tab.active{background:#17385e;color:white}
+    .panel{background:#f8faff;border-radius:12px;padding:18px}
+    .price{font-size:23px;font-weight:bold;color:#17385e}
+    .notice{background:#fff7e6;border:1px solid #f0d99d;padding:13px;border-radius:10px;line-height:1.8}
+    .auth{max-width:430px;margin:30px auto;background:white;padding:22px;border-radius:14px}
+    .auth input{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd5e2;border-radius:8px}
+    footer{text-align:center;padding:30px;color:#758197}
+    a{color:inherit}
   </style>
 </head>
 <body>
 
 <header>
-  <h1>سوقي في جيبي 🛍️</h1>
-  <p>كل ما تحتاجه... في مكان واحد</p>
-  <input class="search" placeholder="ابحث عن منتجك..." />
+  <h2>سوقي في جيبي</h2>
+  <div id="guest-actions">
+    <button class="light" onclick="showAuth('login')">تسجيل الدخول</button>
+    <button class="primary" onclick="showAuth('signup')">إنشاء حساب</button>
+  </div>
+  <div id="user-actions" class="hidden">
+    <button class="light" onclick="showProfile()">ملفي الشخصي</button>
+    <button class="primary" onclick="logout()">خروج</button>
+  </div>
 </header>
 
-<main>
-  <h2>تسوق حسب الأقسام</h2>
-  <div class="categories">
-    <div class="category">📱 إلكترونيات</div>
-    <div class="category">👕 ملابس</div>
-    <div class="category">🏠 منزل</div>
-    <div class="category">⌚ إكسسوارات</div>
-  </div>
+<main class="container">
+  <section id="store">
+    <div class="hero">
+      <h1>سوقي في جيبي</h1>
+      <p>منصتك لعرض منتجاتك والوصول إلى عملائك بسهولة</p>
+      <p>تصفح المنتجات أو سجّل الدخول لفتح ملفك الشخصي.</p>
+    </div>
 
-  <h2>منتجات مميزة</h2>
-  <div class="products">
-    <div class="product">
-      <div class="photo">📱</div>
-      <h3>هاتف ذكي</h3>
-      <p class="price">السعر: 250,000</p>
-      <button>أضف إلى السلة</button>
+    <input class="search" id="search" placeholder="ابحث عن منتج..." oninput="filterProducts()">
+
+    <h2>المنتجات</h2>
+    <div class="products" id="products">
+      <div class="card product">
+        <h3>منتج تجريبي</h3>
+        <p class="muted">ستظهر المنتجات المنشورة في المتجر هنا بعد ربطها بقاعدة البيانات.</p>
+      </div>
+      <div class="card product">
+        <h3>أضف منتجك</h3>
+        <p class="muted">أنشئ حساباً للدخول إلى ملفك الشخصي وإدارة منتجاتك.</p>
+        <button class="primary" onclick="showAuth('signup')">إنشاء حساب</button>
+      </div>
     </div>
-    <div class="product">
-      <div class="photo">🎧</div>
-      <h3>سماعة لاسلكية</h3>
-      <p class="price">السعر: 35,000</p>
-      <button>أضف إلى السلة</button>
+  </section>
+
+  <section id="auth-box" class="auth hidden">
+    <h2 id="auth-title">تسجيل الدخول</h2>
+    <label>البريد الإلكتروني</label>
+    <input id="email" type="email" placeholder="name@example.com">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" placeholder="كلمة المرور">
+    <button class="primary" style="width:100%" onclick="submitAuth()">متابعة</button>
+    <p id="auth-message" class="muted"></p>
+    <button class="tab" onclick="hideAuth()">رجوع إلى المتجر</button>
+  </section>
+
+  <section id="profile" class="profile hidden">
+    <div class="profile-head">
+      <div>
+        <h2>ملفي الشخصي</h2>
+        <p class="muted" id="user-email"></p>
+      </div>
+      <span class="muted">حساب البائع</span>
     </div>
-    <div class="product">
-      <div class="photo">⌚</div>
-      <h3>ساعة ذكية</h3>
-      <p class="price">السعر: 75,000</p>
-      <button>أضف إلى السلة</button>
+
+    <div class="tabs">
+      <button class="tab active" id="tab-subscriptions" onclick="openTab('subscriptions')">اشتراكاتي وباقاتي</button>
+      <button class="tab" id="tab-products" onclick="openTab('my-products')">منتجاتي ومنشوراتي</button>
+      <button class="tab" id="tab-payment" onclick="openTab('payment')">الدفع وطلب اشتراك</button>
     </div>
-    <div class="product">
-      <div class="photo">🎒</div>
-      <h3>حقيبة عصرية</h3>
-      <p class="price">السعر: 20,000</p>
-      <button>أضف إلى السلة</button>
+
+    <div id="subscriptions" class="panel">
+      <h3>اشتراكاتي وباقاتي</h3>
+      <div class="notice">
+        <strong>حالة الحساب:</strong> بانتظار ربط رصيد المنشورات بقاعدة البيانات.
+        <br>لن يتم احتساب أو خصم منشورات فعلياً من هذه الواجهة وحدها.
+      </div>
+      <h3 style="margin-top:25px">اختر باقتك</h3>
+      <div class="plans">
+        <div class="card">
+          <h3>الباقة الشهرية</h3>
+          <div class="price">10,000 جنيه</div>
+          <p>30 منشوراً خلال شهر واحد</p>
+        </div>
+        <div class="card">
+          <h3>باقة 3 أشهر</h3>
+          <div class="price">27,000 جنيه</div>
+          <p>30 منشوراً كل شهر لمدة 3 أشهر</p>
+          <p class="muted">خصم 10%</p>
+        </div>
+        <div class="card">
+          <h3>باقة 6 أشهر</h3>
+          <div class="price">48,000 جنيه</div>
+          <p>30 منشوراً كل شهر لمدة 6 أشهر</p>
+          <p class="muted">خصم 20%</p>
+        </div>
+        <div class="card">
+          <h3>الباقة السنوية</h3>
+          <div class="price">84,000 جنيه</div>
+          <p>30 منشوراً كل شهر لمدة سنة</p>
+          <p class="muted">خصم 30%</p>
+        </div>
+      </div>
+      <p class="muted">التجديد يدوي، وتفعيل الاشتراك يكون بعد مراجعة الإدارة لطلب الدفع.</p>
     </div>
-  </div>
+
+    <div id="my-products" class="panel hidden">
+      <h3>منتجاتي ومنشوراتي</h3>
+      <p class="muted">ستظهر منتجاتك ورصيد منشوراتك هنا بعد إكمال ربط قاعدة البيانات.</p>
+      <div class="notice">الرصيد المجاني المتفق عليه هو 5 منشورات مرة واحدة للحساب، لكن لم يتم تفعيله أو احتسابه بعد.</div>
+    </div>
+
+    <div id="payment" class="panel hidden">
+      <h3>الدفع وطلب اشتراك</h3>
+      <p class="muted">ستظهر وسائل الدفع ونموذج إرسال إثبات التحويل هنا بعد تجهيز الربط الآمن.</p>
+      <div class="notice">لا ترسل بيانات الدخول أو الرقم السري أو رمز التحقق لأي شخص. إرسال إثبات الدفع وحده لا يفعّل الاشتراك؛ يجب أن تراجعه الإدارة أولاً.</div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  © 2026 سوقي في جيبي - جميع الحقوق محفوظة
+  سوقي في جيبي © جميع الحقوق محفوظة
+  <p><a href="https://wa.me/249113031395">تواصل معنا عبر واتساب</a></p>
 </footer>
 
+<script>
+  const SUPABASE_URL = "https://tzliaamiolpyglcdcqep.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_M45MTpGHPvGTNdw0IyJl3g_w5_d_zat";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let authMode = "login";
+
+  function showAuth(mode) {
+    authMode = mode;
+    document.getElementById("store").classList.add("hidden");
+    document.getElementById("profile").classList.add("hidden");
+    document.getElementById("auth-box").classList.remove("hidden");
+    document.getElementById("auth-title").textContent =
+      mode === "signup" ? "إنشاء حساب جديد" : "تسجيل الدخول";
+    document.getElementById("auth-message").textContent = "";
+  }
+
+  function hideAuth() {
+    document.getElementById("auth-box").classList.add("hidden");
+    document.getElementById("store").classList.remove("hidden");
+  }
+
+  async function submitAuth() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("auth-message");
+
+    if (!email || !password) {
+      message.textContent = "أدخل البريد الإلكتروني وكلمة المرور.";
+      return;
+    }
+
+    message.textContent = "جارٍ تنفيذ الطلب...";
+
+    let result;
+    if (authMode === "signup") {
+      result = await db.auth.signUp({ email, password });
+    } else {
+      result = await db.auth.signInWithPassword({ email, password });
+    }
+
+    if (result.error) {
+      message.textContent = result.error.message;
+      return;
+    }
+
+    if (authMode === "signup" && !result.data.session) {
+      message.textContent = "تم إنشاء الحساب. افتح بريدك الإلكتروني لتأكيد التسجيل، ثم سجّل الدخول.";
+      return;
+    }
+
+    await refreshSession();
+  }
+
+  async function refreshSession() {
+    const { data } = await db.auth.getSession();
+    const user = data.session?.user;
+
+    document.getElementById("guest-actions").classList.toggle("hidden", !!user);
+    document.getElementById("user-actions").classList.toggle("hidden", !user);
+    document.getElementById("auth-box").classList.add("hidden");
+
+    if (user) {
+      document.getElementById("user-email").textContent = user.email || "";
+      document.getElementById("store").classList.remove("hidden");
+      document.getElementById("profile").classList.add("hidden");
+    } else {
+      document.getElementById("profile").classList.add("hidden");
+      document.getElementById("store").classList.remove("hidden");
+    }
+  }
+
+  function showProfile() {
+    document.getElementById("store").classList.add("hidden");
+    document.getElementById("auth-box").classList.add("hidden");
+    document.getElementById("profile").classList.remove("hidden");
+    openTab("subscriptions");
+  }
+
+  function openTab(tab) {
+    ["subscriptions", "my-products", "payment"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== tab);
+      document.getElementById("tab-" + (id === "my-products" ? "products" : id === "payment" ? "payment" : "subscriptions"))
+        .classList.toggle("active", id === tab);
+    });
+  }
+
+  async function logout() {
+    await db.auth.signOut();
+    await refreshSession();
+  }
+
+  function filterProducts() {
+    const value = document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll(".product").forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(value) ? "" : "none";
+    });
+  }
+
+  db.auth.onAuthStateChange(() => refreshSession());
+  refreshSession();
+</script>
 </body>
 </html>
+
