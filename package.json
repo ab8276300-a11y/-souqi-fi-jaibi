@@ -1,0 +1,17 @@
+{
+  "name": "souqi-fi-jaibi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Souqi Fi Jaibi Sudanese marketplace Android wrapper",
+  "scripts": {
+    "android:prepare": "mkdir -p www && cp index.html www/index.html && npx cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
