@@ -9,6 +9,7 @@ on:
       - rebuild/souqi-new-app
     paths:
       - 'index.html'
+      - 'auth-callback.html'
       - 'privacy.html'
       - 'delete-account.html'
       - 'terms.html'
@@ -52,7 +53,7 @@ jobs:
         run: |
           set -e
           mkdir -p www
-          cp index.html script.js style.css privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp index.html auth-callback.html script.js style.css privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
           cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
           echo "Files included in Android package:"
           ls -la www
