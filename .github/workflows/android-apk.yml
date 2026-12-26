@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - design/sudan-market-ui
+      - rebuild/souqi-new-app
     paths:
       - 'index.html'
       - 'privacy.html'
@@ -51,7 +52,7 @@ jobs:
         run: |
           set -e
           mkdir -p www
-          cp index.html privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp index.html script.js style.css privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
           cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
           echo "Files included in Android package:"
           ls -la www
@@ -59,6 +60,21 @@ jobs:
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Configure email confirmation deep link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          marker = '</activity>'
+          intent = '''            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="com.souqifijaibi.app" android:host="auth" android:pathPrefix="/callback" />\n            </intent-filter>\n          '''
+          if 'com.souqifijaibi.app' not in s:
+              if marker not in s:
+                  raise SystemExit('Main activity closing tag not found')
+              s = s.replace(marker, intent + marker, 1)
+              p.write_text(s)
+          PY
 
       - name: Apply Souqi launcher icon
         run: |
