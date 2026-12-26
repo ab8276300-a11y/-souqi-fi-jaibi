@@ -96,6 +96,8 @@ jobs:
           ./gradlew --no-daemon assembleDebug bundleRelease
           test -s app/build/outputs/bundle/release/app-release.aab
           unzip -t app/build/outputs/bundle/release/app-release.aab
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          "$AAPT" dump badging app/build/outputs/apk/debug/app-debug.apk | grep "targetSdkVersion:'36'"
 
       - name: Upload release Android App Bundle (unsigned)
         uses: actions/upload-artifact@v4
