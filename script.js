@@ -1,256 +1,32 @@
-/* سوقي في جيبي - واجهة التطبيق */
-const SUPABASE_URL = "https://tfbyehwegyfhrvsucbsc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_qL3IGFm9uDVFje8kqbSuFg_a3WtYAlm";
-const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-let authMode = "signup";
-let currentUser = null;
-let activeCategory = "";
-
-const $ = (id) => document.getElementById(id);
-function toast(message) {
-  const el = $("toast");
-  el.textContent = message;
-  el.classList.remove("hidden");
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => el.classList.add("hidden"), 3500);
-}
-function openModal(id) { $(id).classList.remove("hidden"); }
-function closeModal(id) { $(id).classList.add("hidden"); }
-function setAuthMode(mode) {
-  authMode = mode;
-  $("auth-title").textContent = mode === "signup" ? "إنشاء حساب جديد" : "تسجيل الدخول";
-  $("name-label").classList.toggle("hidden", mode !== "signup");
-  $("auth-name").classList.toggle("hidden", mode !== "signup");
-  $("auth-name").required = mode === "signup";
-  $("auth-password").autocomplete = mode === "signup" ? "new-password" : "current-password";
-  $("auth-submit").textContent = mode === "signup" ? "إنشاء الحساب" : "تسجيل الدخول";
-  $("switch-auth").innerHTML = mode === "signup"
-    ? 'عندك حساب؟ <button type="button" id="switch-auth-button">سجّل دخول</button>'
-    : 'ما عندك حساب؟ <button type="button" id="switch-auth-button">أنشئ حساباً</button>';
-  $("switch-auth-button").addEventListener("click", () => setAuthMode(mode === "signup" ? "login" : "signup"));
-  $("auth-message").textContent = "";
-}
-function redirectUrl() {
-  return "https://ab8276300-a11y.github.io/-souqi-fi-jaibi/auth-callback.html";
-}
-async function submitAuth(event) {
-  event.preventDefault();
-  if (!client) { $("auth-message").textContent = "تعذر الاتصال بخدمة الحسابات. حاول لاحقاً."; return; }
-  const email = $("auth-email").value.trim();
-  const password = $("auth-password").value;
-  const button = $("auth-submit");
-  button.disabled = true;
-  $("auth-message").textContent = "جارٍ تنفيذ الطلب...";
-  try {
-    if (authMode === "signup") {
-      const { data, error } = await client.auth.signUp({
-        email, password,
-        options: {
-          data: { full_name: $("auth-name").value.trim() },
-          emailRedirectTo: redirectUrl()
-        }
-      });
-      if (error) throw error;
-      if (data.session) {
-        $("auth-message").textContent = "تم إنشاء الحساب وتسجيل الدخول.";
-        closeModal("auth-modal");
-      } else {
-        $("auth-message").textContent = "أرسلنا رابط تأكيد إلى بريدك الإلكتروني. افتح الرابط لإكمال التسجيل والعودة إلى سوقي في جيبي.";
-      }
-    } else {
-      const { error } = await client.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      closeModal("auth-modal");
-      toast("مرحباً بعودتك إلى سوقي في جيبي");
-    }
-  } catch (error) {
-    $("auth-message").textContent = error.message || "تعذر إكمال العملية. حاول مرة أخرى.";
-  } finally { button.disabled = false; }
-}
-async function refreshUser() {
-  if (!client) return;
-  const { data } = await client.auth.getUser();
-  currentUser = data.user || null;
-  $("login-open").classList.toggle("hidden", !!currentUser);
-  $("signup-open").classList.toggle("hidden", !!currentUser);
-  $("profile-open").classList.toggle("hidden", !currentUser);
-  if (currentUser) $("profile-email").textContent = currentUser.email || "";
-}
-async function loadListings() {
-  const root = $("listing-grid");
-  if (!client) return;
-  const { data, error } = await client.from("products")
-    .select("id,name,description,price_sdg,image_url,category,city,created_at")
-    .eq("status", "published").order("created_at", { ascending: false }).limit(24);
-  if (error) {
-    root.innerHTML = '<div class="empty-state"><span>✧</span><b>سيتم عرض الإعلانات بعد تجهيز قاعدة بيانات السوق</b><p>واجهة السوق الجديدة جاهزة، ويجري إعداد خدمات النشر والمنتجات.</p></div>';
-    return;
-  }
-  if (!data?.length) {
-    root.innerHTML = '<div class="empty-state"><span>✧</span><b>لا توجد إعلانات منشورة حالياً</b><p>كن أول من يضيف إعلاناً إلى سوقي في جيبي.</p></div>';
-    return;
-  }
-  root.innerHTML = data.map(item => {
-    const image = item.image_url ? '<img src="' + escapeText(item.image_url) + '" alt="" loading="lazy">' : '<div class="listing-placeholder">🛍️</div>';
-    return '<article class="listing-card">' + image + '<div class="listing-info"><small>' + escapeText(item.category || "إعلان") + ' · ' + escapeText(item.city || "السودان") + '</small><b>' + escapeText(item.name) + '</b><strong>' + Number(item.price_sdg || 0).toLocaleString("ar-SD") + ' ج.س</strong></div></article>';
-  }).join("");
-}
-function escapeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-}
-function applySearch() {
-  const term = $("search-input").value.trim();
-  toast(term ? "سيتم البحث عن: " + term : "اكتب اسم المنتج للبحث");
-}
-function setCategory(category) {
-  activeCategory = category;
-  document.querySelectorAll(".category").forEach(button => button.classList.toggle("selected", button.dataset.category === category));
-  toast("القسم المختار: " + category + " — ستظهر نتائجه عند تفعيل قاعدة الإعلانات");
-}
-function openAccount() {
-  if (!currentUser) { setAuthMode("login"); openModal("auth-modal"); return; }
-  openModal("profile-modal");
-}
-async function logout() {
-  if (!client) return;
-  const { error } = await client.auth.signOut();
-  if (error) { toast(error.message); return; }
-  currentUser = null;
-  closeModal("profile-modal");
-  await refreshUser();
-  toast("تم تسجيل الخروج");
-}
-async function publishAction() {
-  if (!currentUser) {
-    setAuthMode("signup");
-    openModal("auth-modal");
-    toast("أنشئ حسابك أولاً حتى تتمكن من النشر");
-    return;
-  }
-  $("publish-message").textContent = "";
-  $("publish-form").reset();
-  openModal("publish-modal");
-  const { data } = await client.from("profiles").select("free_posts_remaining").eq("id", currentUser.id).maybeSingle();
-  const remaining = data?.free_posts_remaining ?? 5;
-  $("quota-label").textContent = remaining > 0
-    ? "متبقي لك " + remaining + " من إعلاناتك المجانية الخمسة."
-    : "استهلكت إعلاناتك المجانية. يلزم اشتراك نشط للنشر.";
-}
-async function loadMyListings() {
-  $("my-listings-content").textContent = "جارٍ تحميل إعلاناتك...";
-  openModal("listings-modal");
-  const { data, error } = await client.from("products")
-    .select("id,name,price_sdg,status,created_at")
-    .eq("seller_id", currentUser.id).order("created_at", { ascending: false }).limit(50);
-  if (error) { $("my-listings-content").textContent = "تعذر تحميل الإعلانات: " + error.message; return; }
-  if (!data?.length) { $("my-listings-content").innerHTML = '<div class="empty-state"><b>ما عندك إعلانات لحدي الآن</b><p>ابدأ بإضافة أول إعلان للسوق.</p></div>'; return; }
-  const labels = { pending:"بانتظار المراجعة", published:"منشور", rejected:"مرفوض", hidden:"مخفي", draft:"مسودة" };
-  $("my-listings-content").innerHTML = data.map(item =>
-    '<article class="my-listing"><div><b>' + escapeText(item.name) + '</b><small>' + new Date(item.created_at).toLocaleDateString("ar-SD") + '</small></div><span class="status-pill">' + (labels[item.status] || "قيد المراجعة") + '</span><strong>' + Number(item.price_sdg).toLocaleString("ar-SD") + ' ج.س</strong></article>'
-  ).join("");
-}
-async function loadPlans() {
-  $("plans-content").textContent = "جارٍ تحميل الباقات...";
-  openModal("plans-modal");
-  const { data, error } = await client.from("subscription_plans")
-    .select("id,name,duration_months,price_sdg,monthly_posts").eq("active", true).order("duration_months");
-  if (error) { $("plans-content").textContent = "تعذر تحميل الباقات: " + error.message; return; }
-  $("plans-content").innerHTML = (data || []).map(plan =>
-    '<article class="plan-card"><b>' + escapeText(plan.name) + '</b><strong>' + Number(plan.price_sdg).toLocaleString("ar-SD") + ' ج.س</strong><small>' + plan.duration_months + ' شهر · ' + plan.monthly_posts + ' إعلان شهرياً</small></article>'
-  ).join("") || "لا توجد باقات متاحة حالياً.";
-}
-async function submitListing(event) {
-  event.preventDefault();
-  if (!currentUser) { closeModal("publish-modal"); setAuthMode("login"); openModal("auth-modal"); return; }
-  const button = $("publish-submit");
-  const message = $("publish-message");
-  button.disabled = true;
-  message.textContent = "جارٍ رفع الإعلان...";
-  let imageUrl = null;
-  try {
-    const file = $("listing-image").files[0];
-    if (file) {
-      if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
-        throw new Error("الصورة يجب أن تكون JPG أو PNG أو WEBP وبحجم لا يتجاوز 5 ميغابايت.");
-      }
-      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-      const path = currentUser.id + "/" + crypto.randomUUID() + "." + ext;
-      const { error: uploadError } = await client.storage.from("product-images").upload(path, file, { contentType:file.type, upsert:false });
-      if (uploadError) throw uploadError;
-      imageUrl = client.storage.from("product-images").getPublicUrl(path).data.publicUrl;
-    }
-    const { error } = await client.from("products").insert({
-      seller_id: currentUser.id,
-      name: $("listing-name").value.trim(),
-      category: $("listing-category").value,
-      price_sdg: Number($("listing-price").value),
-      city: $("listing-city").value.trim(),
-      condition: $("listing-condition").value,
-      contact_phone: $("listing-phone").value.trim(),
-      description: $("listing-description").value.trim(),
-      image_url: imageUrl,
-      status: "pending"
-    });
-    if (error) throw error;
-    message.textContent = "وصل إعلانك للمراجعة. سيظهر في السوق بعد موافقة الإدارة.";
-    toast("تم إرسال إعلانك للمراجعة");
-    $("publish-form").reset();
-    await loadListings();
-    setTimeout(() => closeModal("publish-modal"), 1400);
-  } catch (error) {
-    message.textContent = error.message || "تعذر إرسال الإعلان.";
-    if (/إعلاناتك المجانية|رصيد النشر|اشتراك/.test(message.textContent)) {
-      closeModal("publish-modal");
-      await loadPlans();
-    }
-  } finally { button.disabled = false; }
-}
-function toggleTheme() {
-  const enabled = document.body.classList.toggle("dark");
-  $("theme-toggle").textContent = enabled ? "☀" : "☾";
-  try { localStorage.setItem("souqi-theme", enabled ? "dark" : "light"); } catch {}
-}
-document.addEventListener("DOMContentLoaded", async () => {
-  $("year").textContent = new Date().getFullYear();
-  $("login-open").addEventListener("click", () => { setAuthMode("login"); openModal("auth-modal"); });
-  $("signup-open").addEventListener("click", () => { setAuthMode("signup"); openModal("auth-modal"); });
-  $("profile-open").addEventListener("click", openAccount);
-  $("auth-form").addEventListener("submit", submitAuth);
-  $("switch-auth-button").addEventListener("click", () => setAuthMode("login"));
-  $("publish-open").addEventListener("click", publishAction);
-  $("publish-form").addEventListener("submit", submitListing);
-  $("logout-button").addEventListener("click", logout);
-  $("my-listings").addEventListener("click", loadMyListings);
-  $("my-subscriptions").addEventListener("click", loadPlans);
-  $("settings-open").addEventListener("click", () => toast("إعدادات المظهر متاحة من زر الهلال أعلى الصفحة"));
-  $("theme-toggle").addEventListener("click", toggleTheme);
-  $("search-button").addEventListener("click", applySearch);
-  $("search-input").addEventListener("keydown", e => { if (e.key === "Enter") applySearch(); });
-  $("clear-filter").addEventListener("click", () => { activeCategory = ""; document.querySelectorAll(".category").forEach(x => x.classList.remove("selected")); loadListings(); });
-  document.querySelectorAll(".category").forEach(button => button.addEventListener("click", () => setCategory(button.dataset.category)));
-  document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.close)));
-  document.querySelectorAll(".modal").forEach(modal => modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal.id); }));
-  document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(x => x.classList.remove("active"));
-    button.classList.add("active");
-    if (button.dataset.go === "search") $("search-input").focus();
-    if (button.dataset.go === "publish") publishAction();
-    if (button.dataset.go === "account") openAccount();
-    if (button.dataset.go === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-  }));
-  try { if (localStorage.getItem("souqi-theme") === "dark") document.body.classList.add("dark"); } catch {}
-  if (client) {
-    await refreshUser();
-    client.auth.onAuthStateChange(() => { setTimeout(refreshUser, 0); });
-    await loadListings();
-  } else {
-    $("listing-grid").innerHTML = '<div class="empty-state"><b>تعذر الاتصال بخدمة التطبيق</b><p>تحقق من اتصال الإنترنت ثم أعد المحاولة.</p></div>';
-  }
-  const hash = window.location.hash;
-  if (hash.includes("access_token") || hash.includes("error_description")) {
-    $("auth-message").textContent = hash.includes("access_token") ? "وصلت إلى رابط التأكيد. جارٍ التحقق من الحساب..." : "تعذر تأكيد البريد. افتح رابطاً جديداً من رسالة البريد.";
-    setAuthMode("login");
-    openModal("auth-modal");
-  }
-  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-});
+/* سوقي في جيبي - تطبيق السوق */
+const SUPABASE_URL="https://tfbyehwegyfhrvsucbsc.supabase.co";
+const SUPABASE_KEY="sb_publishable_qL3IGFm9uDVFje8kqbSuFg_a3WtYAlm";
+const client=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let currentUser=null,authMode="signup",activeCategory="",activeConversation=null,chatChannel=null;
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){const e=$("toast");e.textContent=s;e.classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.add("hidden"),3200)}
+function openModal(id){$(id)?.classList.remove("hidden")} function closeModal(id){$(id)?.classList.add("hidden")}
+function setAuthMode(mode){authMode=mode;$("auth-title").textContent=mode==="signup"?"إنشاء حساب جديد":"تسجيل الدخول";$("name-label").classList.toggle("hidden",mode!=="signup");$("auth-name").classList.toggle("hidden",mode!=="signup");$("auth-name").required=mode==="signup";$("auth-password").autocomplete=mode==="signup"?"new-password":"current-password";$("auth-submit").textContent=mode==="signup"?"إنشاء الحساب":"تسجيل الدخول";$("switch-auth").innerHTML=mode==="signup"?'عندك حساب؟ <button type="button" id="switch-auth-button">سجّل دخول</button>':'ما عندك حساب؟ <button type="button" id="switch-auth-button">أنشئ حساباً</button>'; $("switch-auth-button").onclick=()=>setAuthMode(mode==="signup"?"login":"signup");$("auth-message").textContent=""}
+function redirectUrl(){return "https://ab8276300-a11y.github.io/-souqi-fi-jaibi/auth-callback.html"}
+async function submitAuth(e){e.preventDefault();if(!client)return;const b=$("auth-submit");b.disabled=true;$("auth-message").textContent="جارٍ تنفيذ الطلب...";try{const email=$("auth-email").value.trim(),password=$("auth-password").value;if(authMode==="signup"){const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:$("auth-name").value.trim()},emailRedirectTo:redirectUrl()}});if(error)throw error;if(data.session){closeModal("auth-modal");toast("تم إنشاء الحساب وتسجيل الدخول")}else $("auth-message").textContent="أرسلنا رابط تأكيد البريد. افتحه ثم سجّل الدخول بنفس كلمة المرور التي أنشأتها."}else{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;closeModal("auth-modal");toast("مرحباً بعودتك")}}catch(x){$("auth-message").textContent=x.message||"تعذر إكمال العملية"}finally{b.disabled=false}}
+async function refreshUser(){if(!client)return;const {data}=await client.auth.getUser();currentUser=data.user||null;$("login-open").classList.toggle("hidden",!!currentUser);$("signup-open").classList.toggle("hidden",!!currentUser);$("profile-open").classList.toggle("hidden",!currentUser);if(currentUser){$("account-email").textContent=currentUser.email||"";$("profile-email")&&($("profile-email").textContent=currentUser.email||"")}}
+function accountMode(on){$("account-page").classList.toggle("hidden",!on);document.querySelectorAll("main>section:not(#account-page)").forEach(x=>x.classList.toggle("hidden",on));window.scrollTo({top:0,behavior:"smooth"})}
+function openAccount(){if(!currentUser){setAuthMode("login");openModal("auth-modal");return}accountMode(true)}
+function applySearch(){const term=$("search-input").value.trim();loadListings(term)}
+async function loadListings(term=""){let q=client.from("products").select("id,seller_id,name,description,price_sdg,image_url,category,city,condition,contact_phone,availability_status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(60);if(activeCategory)q=q.eq("category",activeCategory);if(term)q=q.or("name.ilike.%"+term+"%,description.ilike.%"+term+"%,city.ilike.%"+term+"%");const {data,error}=await q;const root=$("listing-grid");if(error){root.innerHTML='<div class="empty-state">تعذر تحميل الإعلانات. حاول مرة أخرى.</div>';return}if(!data?.length){root.innerHTML='<div class="empty-state"><b>لا توجد إعلانات مطابقة</b><p>كن أول من يضيف إعلاناً إلى السوق.</p></div>';return}root.innerHTML=data.map(p=>'<article class="listing-card" data-product="'+p.id+'">'+(p.image_url?'<img src="'+safe(p.image_url)+'" alt="" loading="lazy">':'<div class="listing-placeholder">🛍️</div>')+'<div class="listing-info"><small>'+safe(p.category)+' · '+safe(p.city||"السودان")+'</small><b>'+safe(p.name)+'</b><strong>'+Number(p.price_sdg).toLocaleString("ar-SD")+' ج.س</strong><span class="availability '+(p.availability_status==="sold"?"sold":"")+'">'+(p.availability_status==="sold"?"تم البيع":p.availability_status==="reserved"?"محجوز":"متوفر")+'</span></div></article>').join("");root.querySelectorAll("[data-product]").forEach(el=>el.onclick=()=>showProduct(data.find(p=>p.id===el.dataset.product)))}
+function setCategory(c){activeCategory=activeCategory===c?"":c;document.querySelectorAll(".category").forEach(b=>b.classList.toggle("selected",b.dataset.category===activeCategory));loadListings()}
+function showProduct(p){if(!p)return;window.selectedProduct=p;$("detail-content").innerHTML=(p.image_url?'<img class="detail-photo" src="'+safe(p.image_url)+'">':'')+'<h2>'+safe(p.name)+'</h2><p class="detail-meta">'+safe(p.category)+' · '+safe(p.city||"السودان")+' · '+safe(p.condition)+'</p><div class="detail-price">'+Number(p.price_sdg).toLocaleString("ar-SD")+' ج.س</div><p>'+safe(p.description||"لا يوجد وصف إضافي")+'</p><p><b>هل لا يزال العنصر متوفر؟</b> <span class="availability">'+(p.availability_status==="sold"?"تم البيع":p.availability_status==="reserved"?"محجوز":"نعم، متوفر")+'</span></p>'+(p.contact_phone?'<p>التواصل: '+safe(p.contact_phone)+'</p>':'')+(currentUser&&p.seller_id===currentUser.id?'<label>تحديث حالة العنصر</label><select id="availability-select"><option value="available">متوفر</option><option value="reserved">محجوز</option><option value="sold">تم البيع</option></select><button class="btn btn-gold btn-wide" id="availability-save">حفظ الحالة</button>':'<button class="btn btn-gold btn-wide" id="start-chat">راسل صاحب الإعلان</button>');if($("availability-save")){$("availability-select").value=p.availability_status||"available";$("availability-save").onclick=()=>updateAvailability(p.id)}if($("start-chat"))$("start-chat").onclick=()=>startChat(p);openModal("detail-modal")}
+async function updateAvailability(id){const {error}=await client.from("products").update({availability_status:$("availability-select").value}).eq("id",id);if(error){toast(error.message);return}closeModal("detail-modal");toast("تم تحديث حالة توفر العنصر");loadListings()}
+async function startChat(p){if(!currentUser){setAuthMode("login");openModal("auth-modal");return}if(currentUser.id===p.seller_id){toast("هذا إعلانك");return}let {data:room,error}=await client.from("conversations").select("id").eq("product_id",p.id).eq("buyer_id",currentUser.id).maybeSingle();if(error)throw error;if(!room){const r=await client.from("conversations").insert({product_id:p.id,buyer_id:currentUser.id,seller_id:p.seller_id}).select("id").single();if(r.error)throw r.error;room=r.data}closeModal("detail-modal");await openChat(room.id,p.name)}
+async function openChat(id,title){activeConversation=id;$("chat-title").textContent=title||"المحادثة";openModal("chat-modal");await loadMessages();if(chatChannel)client.removeChannel(chatChannel);chatChannel=client.channel("chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"conversation_id=eq."+id},()=>loadMessages()).subscribe()}
+async function loadMessages(){const {data,error}=await client.from("messages").select("id,sender_id,body,created_at").eq("conversation_id",activeConversation).order("created_at");if(error){$("chat-messages").textContent=error.message;return}$("chat-messages").innerHTML=(data||[]).map(m=>'<div class="chat-bubble '+(m.sender_id===currentUser.id?"mine":"")+'">'+safe(m.body)+'</div>').join("");$("chat-messages").scrollTop=$("chat-messages").scrollHeight}
+async function sendMessage(e){e.preventDefault();const body=$("chat-input").value.trim();if(!body||!activeConversation)return;const {error}=await client.from("messages").insert({conversation_id:activeConversation,sender_id:currentUser.id,body});if(error){toast(error.message);return}$("chat-input").value="";await loadMessages()}
+async function loadChats(){openModal("chats-modal");$("chats-list").textContent="جارٍ التحميل...";const {data,error}=await client.from("conversations").select("id,product_id,buyer_id,seller_id,created_at").or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id).order("created_at",{ascending:false});if(error){$("chats-list").textContent=error.message;return}if(!data?.length){$("chats-list").textContent="لا توجد محادثات حتى الآن.";return}const ids=data.map(x=>x.product_id);const products=await client.from("products").select("id,name").in("id",ids);const names=Object.fromEntries((products.data||[]).map(p=>[p.id,p.name]));$("chats-list").innerHTML=data.map(c=>'<div class="chat-row" data-room="'+c.id+'"><b>'+safe(names[c.product_id]||"إعلان")+'</b><small>اضغط لفتح المحادثة</small></div>').join("");$("chats-list").querySelectorAll("[data-room]").forEach(el=>el.onclick=()=>{closeModal("chats-modal");openChat(el.dataset.room,"محادثة حول الإعلان")})}
+async function publishAction(){if(!currentUser){setAuthMode("signup");openModal("auth-modal");return}accountMode(false);$("publish-form").reset();openModal("publish-modal");const {data}=await client.from("profiles").select("free_posts_remaining").eq("id",currentUser.id).maybeSingle();$("quota-label").textContent=(data?.free_posts_remaining??0)>0?"متبقي لك "+data.free_posts_remaining+" من إعلاناتك المجانية.":"استهلكت إعلاناتك المجانية. يلزم اشتراك نشط للنشر."}
+async function submitListing(e){e.preventDefault();if(!currentUser)return;const b=$("publish-submit");b.disabled=true;$("publish-message").textContent="جارٍ نشر الإعلان...";try{let imageUrl=null;const f=$("listing-image").files[0];if(f){if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024)throw Error("الصورة يجب أن تكون JPG أو PNG أو WEBP وأقل من 5 ميغابايت");const ext=f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg",path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const up=await client.storage.from("product-images").upload(path,f,{contentType:f.type});if(up.error)throw up.error;imageUrl=client.storage.from("product-images").getPublicUrl(path).data.publicUrl}const {error}=await client.from("products").insert({seller_id:currentUser.id,name:$("listing-name").value.trim(),category:$("listing-category").value,price_sdg:Number($("listing-price").value),city:$("listing-city").value.trim(),condition:$("listing-condition").value,contact_phone:$("listing-phone").value.trim(),description:$("listing-description").value.trim(),image_url:imageUrl,status:"published"});if(error)throw error;$("publish-message").textContent="نُشر إعلانك مباشرة في السوق.";toast("تم نشر إعلانك");closeModal("publish-modal");await loadListings()}catch(x){$("publish-message").textContent=x.message||"تعذر نشر الإعلان";if(/إعلاناتك المجانية|رصيد النشر|اشتراك/.test(x.message||"")){closeModal("publish-modal");await loadPlans()}}finally{b.disabled=false}}
+async function loadMyListings(){openModal("listings-modal");$("my-listings-content").textContent="جارٍ التحميل...";const {data,error}=await client.from("products").select("id,name,price_sdg,status,availability_status,created_at").eq("seller_id",currentUser.id).order("created_at",{ascending:false});if(error){$("my-listings-content").textContent=error.message;return}$("my-listings-content").innerHTML=(data||[]).map(p=>'<article class="my-listing"><b>'+safe(p.name)+'</b><span class="status-pill">'+(p.availability_status==="sold"?"تم البيع":p.availability_status==="reserved"?"محجوز":"متوفر")+'</span><strong>'+Number(p.price_sdg).toLocaleString("ar-SD")+' ج.س</strong></article>').join("")||"لا توجد إعلانات"}
+async function loadPlans(){openModal("plans-modal");const {data,error}=await client.from("subscription_plans").select("id,name,duration_months,price_sdg,monthly_posts").eq("active",true).order("duration_months");$("plans-content").innerHTML=error?safe(error.message):(data||[]).map(p=>'<article class="plan-card"><b>'+safe(p.name)+'</b><strong>'+Number(p.price_sdg).toLocaleString("ar-SD")+' ج.س</strong><small>'+p.duration_months+' شهر · '+p.monthly_posts+' إعلان شهرياً</small></article>').join("")}
+function setTheme(t){document.body.classList.toggle("dark",t==="dark");$("theme-toggle").textContent=t==="dark"?"☀":"☾";localStorage.setItem("souqi-theme",t)}
+async function logout(){await client.auth.signOut();currentUser=null;accountMode(false);await refreshUser();toast("تم تسجيل الخروج")}
+document.addEventListener("DOMContentLoaded",async()=>{$("year").textContent=new Date().getFullYear();$("login-open").onclick=()=>{setAuthMode("login");openModal("auth-modal")};$("signup-open").onclick=()=>{setAuthMode("signup");openModal("auth-modal")};$("profile-open").onclick=openAccount;$("auth-form").onsubmit=submitAuth;$("publish-open").onclick=publishAction;$("publish-form").onsubmit=submitListing;$("logout-button").onclick=logout;$("my-listings").onclick=loadMyListings;$("my-subscriptions").onclick=loadPlans;$("my-chats").onclick=loadChats;$("settings-open").onclick=()=>{openModal("settings-modal");$("setting-theme").value=document.body.classList.contains("dark")?"dark":"light"};$("save-settings").onclick=()=>{setTheme($("setting-theme").value);localStorage.setItem("souqi-currency",$("setting-currency").value);toast("تم حفظ إعدادات المظهر والعملة");closeModal("settings-modal")};$("theme-toggle").onclick=()=>setTheme(document.body.classList.contains("dark")?"light":"dark");$("search-button").onclick=applySearch;$("search-input").onkeydown=e=>{if(e.key==="Enter")applySearch()};$("clear-filter").onclick=()=>{activeCategory="";document.querySelectorAll(".category").forEach(x=>x.classList.remove("selected"));loadListings()};document.querySelectorAll(".category").forEach(b=>b.onclick=()=>setCategory(b.dataset.category));document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)closeModal(m.id)});$("chat-form").onsubmit=sendMessage;document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(b.dataset.go==="search"){$("search-input").focus();accountMode(false)}if(b.dataset.go==="publish")publishAction();if(b.dataset.go==="account")openAccount();if(b.dataset.go==="home"){accountMode(false);window.scrollTo({top:0,behavior:"smooth"})}});setTheme(localStorage.getItem("souqi-theme")||"light");if(client){await refreshUser();client.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));await loadListings();const h=window.location.hash;if(h.includes("access_token")){const p=new URLSearchParams(h.slice(1));const {error}=await client.auth.setSession({access_token:p.get("access_token"),refresh_token:p.get("refresh_token")});if(error)toast("تعذر استكمال تأكيد البريد: "+error.message);else toast("تم تأكيد البريد. يمكنك استخدام كلمة مرورك للدخول.")}}if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{})});
