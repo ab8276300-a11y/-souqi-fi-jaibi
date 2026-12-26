@@ -31,8 +31,7 @@ function setAuthMode(mode) {
   $("auth-message").textContent = "";
 }
 function redirectUrl() {
-  const native = window.Capacitor?.isNativePlatform?.();
-  return native ? "com.souqifijaibi.app://auth/callback" : window.location.origin + window.location.pathname;
+  return "https://ab8276300-a11y.github.io/-souqi-fi-jaibi/auth-callback.html";
 }
 async function submitAuth(event) {
   event.preventDefault();
