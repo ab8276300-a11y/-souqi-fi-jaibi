@@ -117,6 +117,29 @@
   </div>
 </div>
 
-<div class="toast hidden" id="toast" role="status"></div>
+
+<div class="modal hidden" id="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+  <div class="modal-card">
+    <button class="close-btn" data-close="publish-modal" aria-label="إغلاق">×</button>
+    <span class="eyebrow dark">أضف إعلانك للسوق</span><h2 id="publish-title">إعلان جديد</h2>
+    <p class="modal-intro" id="quota-label">لديك 5 إعلانات مجانية عند بدء الاستخدام.</p>
+    <form id="publish-form">
+      <label for="listing-name">عنوان الإعلان</label><input id="listing-name" required maxlength="120" placeholder="مثلاً: هاتف سامسونج بحالة ممتازة">
+      <label for="listing-category">القسم</label><select id="listing-category" required><option value="">اختر القسم</option><option>إلكترونيات</option><option>سيارات</option><option>عقارات</option><option>ملابس وأزياء</option><option>منزل وأثاث</option><option>أجهزة منزلية</option><option>خدمات</option><option>أخرى</option></select>
+      <div class="form-two"><div><label for="listing-price">السعر بالجنيه السوداني</label><input id="listing-price" type="number" min="0" required></div><div><label for="listing-city">المدينة / الولاية</label><input id="listing-city" maxlength="80" placeholder="الخرطوم"></div></div>
+      <div class="form-two"><div><label for="listing-condition">الحالة</label><select id="listing-condition"><option>جديد</option><option selected>مستعمل</option></select></div><div><label for="listing-phone">رقم التواصل</label><input id="listing-phone" type="tel" maxlength="30"></div></div>
+      <label for="listing-description">وصف الإعلان</label><textarea id="listing-description" rows="3" maxlength="3000" placeholder="اكتب تفاصيل المنتج..."></textarea>
+      <label for="listing-image">صورة الإعلان</label><input id="listing-image" type="file" accept="image/jpeg,image/png,image/webp">
+      <button class="btn btn-gold btn-wide" id="publish-submit" type="submit">إرسال الإعلان للمراجعة</button>
+    </form><p class="form-message" id="publish-message" aria-live="polite"></p>
+  </div>
+</div>
+<div class="modal hidden" id="listings-modal" role="dialog" aria-modal="true" aria-labelledby="listings-title">
+  <div class="modal-card"><button class="close-btn" data-close="listings-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">إدارة إعلاناتك</span><h2 id="listings-title">إعلاناتي</h2><div id="my-listings-content" class="my-listings-content">جارٍ التحميل...</div></div>
+</div>
+<div class="modal hidden" id="plans-modal" role="dialog" aria-modal="true" aria-labelledby="plans-title">
+  <div class="modal-card"><button class="close-btn" data-close="plans-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">مساحة أكبر لتجارتك</span><h2 id="plans-title">باقات النشر</h2><p class="modal-intro">5 إعلانات مجانية مرة واحدة، وبعدها 30 إعلاناً شهرياً مع الاشتراك.</p><div id="plans-content" class="plans-content">جارٍ تحميل الباقات...</div><p class="form-message">إرسال إيصالات الدفع وتفعيل الاشتراك سيظهران بعد إدخال بيانات وسائل الدفع المعتمدة.</p></div>
+</div>
+\n<div class="toast hidden" id="toast" role="status"></div>
 </body>
 </html>
