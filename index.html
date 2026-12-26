@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
-  <script defer src="./script.js?v=3"></script>
+  <script defer src="./script.js?v=4"></script>
 </head>
 <body>
 <header class="topbar">
@@ -77,8 +77,8 @@
       <button id="my-listings"><span>▤</span><span><b>إعلاناتي</b><small>تابع إعلاناتك وحالة توفرها</small></span><strong>←</strong></button>
       <button id="my-subscriptions"><span>✦</span><span><b>باقات النشر</b><small>5 إعلانات مجانية ثم اشتراك</small></span><strong>←</strong></button>
       <button id="my-chats"><span>💬</span><span><b>المحادثات</b><small>رسائلك مع أصحاب الإعلانات</small></span><strong>←</strong></button>
-      <button id="settings-open"><span>⚙</span><span><b>الإعدادات</b><small>المظهر واللغة والعملة والإشعارات</small></span><strong>←</strong></button>
-      <button id="favorites-open"><span>♡</span><span><b>المفضلة</b><small>الإعلانات المحفوظة على هذا الجهاز</small></span><strong>←</strong></button>
+      <button id="settings-open"><span>⚙</span><span><b>الإعدادات</b><small>المظهر واللغة والعملة</small></span><strong>←</strong></button>
+      
     </div>
     <button class="btn btn-danger btn-wide" id="logout-button">تسجيل الخروج</button>
   </section>
@@ -140,7 +140,7 @@
 <div class="modal hidden" id="plans-modal" role="dialog" aria-modal="true" aria-labelledby="plans-title">
   <div class="modal-card"><button class="close-btn" data-close="plans-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">مساحة أكبر لتجارتك</span><h2 id="plans-title">باقات النشر</h2><p class="modal-intro">5 إعلانات مجانية مرة واحدة، وبعدها 30 إعلاناً شهرياً مع الاشتراك.</p><div id="plans-content" class="plans-content">جارٍ تحميل الباقات...</div><p class="form-message">إرسال إيصالات الدفع وتفعيل الاشتراك سيظهران بعد إدخال بيانات وسائل الدفع المعتمدة.</p></div>
 </div>
-\n<div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="detail-modal">×</button><div id="detail-content"></div></div></div>
+<div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="detail-modal">×</button><div id="detail-content"></div></div></div>
 <div class="modal hidden" id="chat-modal" role="dialog" aria-modal="true"><div class="modal-card chat-card"><button class="close-btn" data-close="chat-modal">×</button><h2 id="chat-title">المحادثة</h2><div id="chat-messages" class="chat-messages"></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="4000" required placeholder="اكتب رسالتك..."><button class="btn btn-gold" type="submit">إرسال</button></form></div></div>
 <div class="modal hidden" id="chats-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="chats-modal">×</button><h2>المحادثات</h2><div id="chats-list"></div></div></div>
 <div class="modal hidden" id="settings-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="settings-modal">×</button><h2>إعدادات التطبيق</h2><label>المظهر</label><select id="setting-theme"><option value="light">فاتح</option><option value="dark">داكن</option></select><label>اللغة</label><select id="setting-language"><option value="ar">العربية</option><option value="en">English (قريباً)</option></select><label>العملة</label><select id="setting-currency"><option value="SDG">الجنيه السوداني (ج.س)</option><option value="EGP">الجنيه المصري</option><option value="SAR">الريال السعودي</option><option value="ETB">البر الإثيوبي</option><option value="SSP">جنيه جنوب السودان</option><option value="USD">الدولار الأمريكي</option></select><button class="btn btn-gold btn-wide" id="save-settings">حفظ الإعدادات</button></div></div>
