@@ -1,0 +1,9 @@
+{
+  "appId": "com.souqifijaibi.app",
+  "appName": "سوقي في جيبي",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

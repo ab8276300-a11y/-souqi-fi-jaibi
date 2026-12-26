@@ -1,0 +1,115 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - design/sudan-market-ui
+    paths:
+      - 'index.html'
+      - 'privacy.html'
+      - 'delete-account.html'
+      - 'terms.html'
+      - 'script.js'
+      - 'style.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icon.svg'
+      - 'icon-192.png'
+      - 'icon-512.png'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare complete web assets
+        run: |
+          set -e
+          mkdir -p www
+          cp index.html privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+          echo "Files included in Android package:"
+          ls -la www
+          test -s www/supabase.js
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Apply Souqi launcher icon
+        run: |
+          set -e
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cat > android/app/src/main/res/drawable/ic_souqi_foreground.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#E9BD62" android:pathData="M25,42 L83,42 L78,28 Q76,23 71,23 L37,23 Q32,23 30,28 Z"/>
+              <path android:fillColor="#E9BD62" android:pathData="M22,43 L86,43 L86,51 Q86,61 76,61 Q66,61 66,51 Q66,61 54,61 Q42,61 42,51 Q42,61 32,61 Q22,61 22,51 Z"/>
+              <path android:fillColor="#E9BD62" android:pathData="M29,61 L79,61 L79,82 Q79,87 74,87 L34,87 Q29,87 29,82 Z"/>
+              <path android:fillColor="#101C35" android:pathData="M45,70 Q45,64 54,64 Q63,64 63,70 L63,87 L45,87 Z"/>
+              <path android:strokeColor="#E9BD62" android:strokeWidth="3" android:strokeLineCap="round" android:fillColor="@android:color/transparent" android:pathData="M49,70 Q49,66 54,66 Q59,66 59,70"/>
+          </vector>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/souqi_icon_background"/>
+              <foreground android:drawable="@drawable/ic_souqi_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          if ! grep -q 'souqi_icon_background' android/app/src/main/res/values/colors.xml 2>/dev/null; then
+            cat > android/app/src/main/res/values/souqi_icon_colors.xml <<'EOF'
+          <resources><color name="souqi_icon_background">#101C35</color></resources>
+          EOF
+          fi
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug bundleRelease
+          test -s app/build/outputs/bundle/release/app-release.aab
+          unzip -t app/build/outputs/bundle/release/app-release.aab
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          "$AAPT" dump badging app/build/outputs/apk/debug/app-debug.apk | grep "targetSdkVersion:'36'"
+
+      - name: Upload release Android App Bundle (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: souqi-fi-jaibi-android-aab-unsigned
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: souqi-fi-jaibi-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

@@ -1,1 +1,23 @@
+name: Repository checks
 
+on:
+  push:
+    branches:
+      - main
+      - design/sudan-market-ui
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check required app files
+        run: |
+          test -s index.html
+          test -s package.json
+          test -s capacitor.config.json
