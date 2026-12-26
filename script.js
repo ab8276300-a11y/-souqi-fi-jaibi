@@ -218,7 +218,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("profile-open").addEventListener("click", openAccount);
   $("auth-form").addEventListener("submit", submitAuth);
   $("switch-auth-button").addEventListener("click", () => setAuthMode("login"));
-  $("publish-open").addEventListener("click", publishAction);\n  $("publish-form").addEventListener("submit", submitListing);
+  $("publish-open").addEventListener("click", publishAction);
+  $("publish-form").addEventListener("submit", submitListing);
   $("logout-button").addEventListener("click", logout);
   $("my-listings").addEventListener("click", loadMyListings);
   $("my-subscriptions").addEventListener("click", loadPlans);
