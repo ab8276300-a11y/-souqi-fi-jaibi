@@ -40,7 +40,7 @@
       </div>
       <div class="hero-foot"><span>🇸🇩</span> سوق سوداني • بدون وسيط توصيل</div>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art compact-art" aria-hidden="true">
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
       <div class="market-bag">س</div><span class="float-card card-a">🛍️</span><span class="float-card card-b">✦</span><span class="float-card card-c">🇸🇩</span>
     </div>
@@ -69,6 +69,18 @@
   <section class="publish-banner">
     <div><span class="eyebrow">عندك حاجة للبيع؟</span><h2>اعرض إعلانك وخلي السودان يشوفه</h2><p>ابدأ بخمسة إعلانات مجانية، وبعدها اختار باقة النشر المناسبة.</p></div>
     <button class="btn btn-gold" id="publish-open">أضف إعلانك <span>←</span></button>
+  </section>
+
+  <section class="account-page hidden" id="account-page">
+    <div class="account-heading"><span class="eyebrow dark">مساحتك الخاصة</span><h2>حسابي</h2><p id="account-email" class="subtle"></p></div>
+    <div class="profile-menu">
+      <button id="my-listings"><span>▤</span><span><b>إعلاناتي</b><small>تابع إعلاناتك وحالة توفرها</small></span><strong>←</strong></button>
+      <button id="my-subscriptions"><span>✦</span><span><b>باقات النشر</b><small>5 إعلانات مجانية ثم اشتراك</small></span><strong>←</strong></button>
+      <button id="my-chats"><span>💬</span><span><b>المحادثات</b><small>رسائلك مع أصحاب الإعلانات</small></span><strong>←</strong></button>
+      <button id="settings-open"><span>⚙</span><span><b>الإعدادات</b><small>المظهر واللغة والعملة والإشعارات</small></span><strong>←</strong></button>
+      <button id="favorites-open"><span>♡</span><span><b>المفضلة</b><small>الإعلانات المحفوظة على هذا الجهاز</small></span><strong>←</strong></button>
+    </div>
+    <button class="btn btn-danger btn-wide" id="logout-button">تسجيل الخروج</button>
   </section>
 
   <section class="trust-grid">
@@ -104,18 +116,6 @@
   </div>
 </div>
 
-<div class="modal hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
-  <div class="modal-card profile-card">
-    <button class="close-btn" data-close="profile-modal" aria-label="إغلاق">×</button>
-    <span class="eyebrow dark">مساحتك الخاصة</span><h2 id="profile-title">حسابي</h2><p id="profile-email" class="subtle"></p>
-    <div class="profile-menu">
-      <button id="my-listings"><span>▤</span><span><b>إعلاناتي</b><small>تابع إعلاناتك المنشورة</small></span><strong>←</strong></button>
-      <button id="my-subscriptions"><span>✦</span><span><b>باقات النشر</b><small>5 إعلانات مجانية ثم اشتراك</small></span><strong>←</strong></button>
-      <button id="settings-open"><span>⚙</span><span><b>الإعدادات</b><small>المظهر واللغة والعملة</small></span><strong>←</strong></button>
-    </div>
-    <button class="btn btn-danger btn-wide" id="logout-button">تسجيل الخروج</button>
-  </div>
-</div>
 
 
 <div class="modal hidden" id="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
@@ -130,7 +130,7 @@
       <div class="form-two"><div><label for="listing-condition">الحالة</label><select id="listing-condition"><option>جديد</option><option selected>مستعمل</option></select></div><div><label for="listing-phone">رقم التواصل</label><input id="listing-phone" type="tel" maxlength="30"></div></div>
       <label for="listing-description">وصف الإعلان</label><textarea id="listing-description" rows="3" maxlength="3000" placeholder="اكتب تفاصيل المنتج..."></textarea>
       <label for="listing-image">صورة الإعلان</label><input id="listing-image" type="file" accept="image/jpeg,image/png,image/webp">
-      <button class="btn btn-gold btn-wide" id="publish-submit" type="submit">إرسال الإعلان للمراجعة</button>
+      <button class="btn btn-gold btn-wide" id="publish-submit" type="submit">نشر الإعلان</button>
     </form><p class="form-message" id="publish-message" aria-live="polite"></p>
   </div>
 </div>
@@ -140,6 +140,10 @@
 <div class="modal hidden" id="plans-modal" role="dialog" aria-modal="true" aria-labelledby="plans-title">
   <div class="modal-card"><button class="close-btn" data-close="plans-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">مساحة أكبر لتجارتك</span><h2 id="plans-title">باقات النشر</h2><p class="modal-intro">5 إعلانات مجانية مرة واحدة، وبعدها 30 إعلاناً شهرياً مع الاشتراك.</p><div id="plans-content" class="plans-content">جارٍ تحميل الباقات...</div><p class="form-message">إرسال إيصالات الدفع وتفعيل الاشتراك سيظهران بعد إدخال بيانات وسائل الدفع المعتمدة.</p></div>
 </div>
-\n<div class="toast hidden" id="toast" role="status"></div>
+\n<div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="detail-modal">×</button><div id="detail-content"></div></div></div>
+<div class="modal hidden" id="chat-modal" role="dialog" aria-modal="true"><div class="modal-card chat-card"><button class="close-btn" data-close="chat-modal">×</button><h2 id="chat-title">المحادثة</h2><div id="chat-messages" class="chat-messages"></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="4000" required placeholder="اكتب رسالتك..."><button class="btn btn-gold" type="submit">إرسال</button></form></div></div>
+<div class="modal hidden" id="chats-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="chats-modal">×</button><h2>المحادثات</h2><div id="chats-list"></div></div></div>
+<div class="modal hidden" id="settings-modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="close-btn" data-close="settings-modal">×</button><h2>إعدادات التطبيق</h2><label>المظهر</label><select id="setting-theme"><option value="light">فاتح</option><option value="dark">داكن</option></select><label>اللغة</label><select id="setting-language"><option value="ar">العربية</option><option value="en">English (قريباً)</option></select><label>العملة</label><select id="setting-currency"><option value="SDG">الجنيه السوداني (ج.س)</option><option value="EGP">الجنيه المصري</option><option value="SAR">الريال السعودي</option><option value="ETB">البر الإثيوبي</option><option value="SSP">جنيه جنوب السودان</option><option value="USD">الدولار الأمريكي</option></select><button class="btn btn-gold btn-wide" id="save-settings">حفظ الإعدادات</button></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
 </body>
 </html>
