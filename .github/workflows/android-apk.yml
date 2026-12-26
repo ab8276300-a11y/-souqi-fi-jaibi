@@ -7,6 +7,8 @@ on:
       - design/sudan-market-ui
     paths:
       - 'index.html'
+      - 'privacy.html'
+      - 'delete-account.html'
       - 'script.js'
       - 'style.css'
       - 'manifest.webmanifest'
@@ -47,7 +49,7 @@ jobs:
         run: |
           set -e
           mkdir -p www
-          cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
+          cp index.html privacy.html delete-account.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/
           cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
           echo "Files included in Android package:"
           ls -la www
