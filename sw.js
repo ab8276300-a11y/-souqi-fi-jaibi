@@ -1,7 +1,9 @@
-const CACHE_NAME = "souqi-shell-v7";
+const CACHE_NAME = "souqi-shell-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./style.css?v=3",
+  "./script.js?v=3",
   "./privacy.html",
   "./delete-account.html",
   "./terms.html",

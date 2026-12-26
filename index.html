@@ -1,289 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101c35">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="سوقي في جيبي">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>سوقي في جيبي | السوق السوداني</title>
-<script src="./supabase.js?v=20261226-02"></script><script>if(!window.supabase){document.write('<scr'+'ipt src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"><\/scr'+'ipt>');}</script>
-<style>
-:root{--navy:#101c35;--navy2:#1b3153;--gold:#e9bd62;--ink:#17243b;--muted:#718096;--bg:#f4f6fa;--line:#e6eaf0;--white:#fff;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px}.topbar{background:var(--navy);color:white;padding:14px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:bold}.brand h2{margin:0;color:var(--gold);font-size:21px}.brand small{display:block;color:#c6d0df;font-size:11px;margin-top:3px}.actions{display:flex;gap:8px;align-items:center}.btn-gold{background:var(--gold);color:var(--navy);font-weight:bold}.btn-outline{background:transparent;color:white;border:1px solid #71809a}.btn-navy{background:var(--navy);color:white}.wrap{max-width:1180px;margin:auto;padding:22px 18px}.hero{background:linear-gradient(115deg,#101c35,#29476b);border-radius:24px;padding:34px;color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}.eyebrow{color:var(--gold);font-weight:bold;font-size:13px}.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.35;margin:10px 0}.hero p{color:#d8e0ec;line-height:1.9;margin:0 0 20px}.hero-art{font-size:105px;text-align:center;filter:drop-shadow(0 15px 20px #0005)}.searchbox{display:flex;background:white;border-radius:14px;padding:6px;max-width:590px;gap:8px}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:10px}.searchbox button{background:var(--gold);color:var(--navy);font-weight:bold}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 14px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 8px;text-align:center;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:var(--gold)}.cat .emoji{font-size:28px}.cat strong{display:block;font-size:13px;margin-top:8px}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{background:white;border:1px solid var(--line);color:#516078;padding:8px 13px;border-radius:30px;font-size:12px}.chip.active{background:var(--navy);color:white}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}.product img{width:100%;height:165px;object-fit:cover;background:#e8edf4}.product-body{padding:13px}.product h3{font-size:15px;margin:0 0 8px}.price{font-weight:bold;color:#17385e;font-size:17px}.meta{color:var(--muted);font-size:12px;margin:8px 0;display:flex;justify-content:space-between;gap:5px}.tag{display:inline-block;background:#fff5dd;color:#815b13;border-radius:20px;padding:5px 9px;font-size:10px}.product .contact{width:100%;background:#e8f6ef;color:#126743;font-weight:bold;padding:9px;margin-top:7px}.demo-note{color:#7b8799;font-size:11px;margin-top:12px}.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;gap:12px;align-items:center}.feature b{display:block;font-size:14px}.feature small{color:var(--muted);line-height:1.7}.profile,.auth{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#eef1f6;color:#30415c}.tab.active{background:var(--navy);color:white}.panel{background:#f8faff;border:1px solid var(--line);border-radius:15px;padding:18px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.plan{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.plan h3{margin:0 0 10px;font-size:15px}.plan .price{font-size:20px}.plan p{font-size:12px;color:var(--muted);line-height:1.7}.plan button{width:100%;background:#edf1f7;color:var(--navy);font-weight:bold}.notice{background:#fff7e6;border:1px solid #f0d99d;border-radius:12px;padding:13px;line-height:1.8;font-size:13px}.muted{color:var(--muted);line-height:1.8}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea,.auth input{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:12px;background:white}.field textarea{min-height:90px}.field.full{grid-column:1/-1}.hidden{display:none!important}.auth{max-width:460px;margin:30px auto}.auth input{margin:7px 0 14px}.profile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.profile-head h2{margin:0}.status{background:#edf6f1;color:#176b49;border-radius:20px;padding:7px 11px;font-size:12px}footer{background:var(--navy);color:#c6d0df;text-align:center;padding:25px;margin-top:35px;font-size:13px}footer a{color:var(--gold)}.empty{background:white;border:1px dashed #cbd4e1;padding:25px;border-radius:14px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:#081426bb;z-index:20;display:grid;place-items:center;padding:16px}.modal-card{background:white;border-radius:20px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:22px}.modal-close{background:#edf1f6;color:#17243b;margin-bottom:12px}.detail-image{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:#edf1f6}.detail-contact{display:inline-block;background:#16845b;color:white;text-decoration:none;border-radius:12px;padding:12px 18px;margin-top:12px}.profile .tabs .tab,.profile .actions button{width:auto}.product{cursor:pointer}
-.admin-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.moderation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.moderation-actions button,.blocked-row button{font-size:12px;padding:9px 12px}.blocked-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn-approve{background:#e5f6ed;color:#126743}.btn-reject{background:#fff0f0;color:#9b2525}.mobile-nav{display:none}
-@media(max-width:650px){body{padding-bottom:68px}.mobile-nav{display:flex;position:fixed;z-index:15;bottom:0;left:0;right:0;background:#101c35;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 18px #0002}.mobile-nav button{background:transparent;color:white;padding:8px 5px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.mobile-nav button span{font-size:18px}}
-@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
-@media(max-width:520px){.wrap{padding:15px 12px}.topbar{padding:12px}.brand h2{font-size:17px}.hero{padding:24px 18px}.categories{gap:8px}.cat{padding:12px 4px}.products{gap:9px}.product img{height:125px}.product-body{padding:10px}.feature-strip{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions button{padding:9px 11px;font-size:12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101c35">
+  <meta name="description" content="سوقي في جيبي - السوق السوداني للمنتجات المتنوعة">
+  <title>سوقي في جيبي | السوق السوداني</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+  <script defer src="./script.js?v=3"></script>
 </head>
 <body>
 <header class="topbar">
- <div class="brand"><div class="brand-mark">س</div><div><h2>سوقي في جيبي</h2><small>السوق السوداني بين يديك 🇸🇩</small></div></div>
- <div class="actions" id="guest-actions"><button class="btn-outline" onclick="showAuth('login')">دخول</button><button class="btn-gold" onclick="showAuth('signup')">افتح حسابك</button></div>
- <div class="actions hidden" id="user-actions"><button class="btn-outline" onclick="showProfile()">حسابي وإعلاناتي</button><button class="btn-gold" onclick="logout()">خروج</button></div>
+  <a class="brand" href="#" id="home-link" aria-label="سوقي في جيبي - الرئيسية">
+    <span class="brand-mark">س</span><span><b>سوقي في جيبي</b><small>السوق السوداني بين يديك</small></span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" id="theme-toggle" aria-label="تغيير المظهر">☾</button>
+    <button class="btn btn-quiet" id="login-open">دخول</button>
+    <button class="btn btn-gold" id="signup-open">حساب جديد</button>
+    <button class="btn btn-quiet hidden" id="profile-open">حسابي</button>
+  </div>
 </header>
-<main class="wrap">
-<section id="store">
- <div class="hero"><div><div class="eyebrow">بيع واشتري بكل سهولة</div><h1>كل السودان في سوق واحد</h1><p>من المنتجات اليومية للعقارات والسيارات والخدمات. اعرض تجارتك، اكتشف العروض، وتواصل مباشرة مع البائع.</p><div class="searchbox"><input id="search" placeholder="بتفتش عن شنو؟ اكتب اسم المنتج..." oninput="filterProducts()"><button onclick="filterProducts()">ابحث</button></div></div><div class="hero-art">🛍️</div></div>
- <div class="section-head"><div><h2>تسوّق حسب القسم</h2><p>اختار القسم المناسب وابدأ التصفح</p></div></div>
- <div class="categories">
-  <button class="cat" onclick="filterByCategory('إلكترونيات')"><div class="emoji">📱</div><strong>إلكترونيات</strong></button><button class="cat" onclick="filterByCategory('سيارات')"><div class="emoji">🚗</div><strong>سيارات</strong></button><button class="cat" onclick="filterByCategory('عقارات')"><div class="emoji">🏠</div><strong>عقارات</strong></button><button class="cat" onclick="filterByCategory('ملابس')"><div class="emoji">👕</div><strong>ملابس</strong></button><button class="cat" onclick="filterByCategory('أثاث')"><div class="emoji">🛋️</div><strong>أثاث</strong></button><button class="cat" onclick="filterByCategory('غذائيات')"><div class="emoji">🧺</div><strong>غذائيات</strong></button>
- </div>
- <div class="section-head"><div><h2>أحدث المعروضات</h2><p>إعلانات منشورة فعلياً من قاعدة بيانات السوق</p></div><div class="filters"><button class="chip active" id="filter-all" onclick="clearProductFilter()">كل المنتجات</button><button class="chip" id="filter-new" onclick="sortNewest()">الأحدث</button></div></div>
- <div class="products" id="products"><div class="empty" style="grid-column:1/-1">جارٍ تحميل المنتجات المنشورة...</div></div><p class="demo-note">تظهر هنا المنتجات التي وافقت الإدارة على نشرها. لا نعرض إعلانات تجريبية على أنها منتجات حقيقية.</p>
- <div class="feature-strip"><div class="feature"><span>🏪</span><div><b>متجرك الخاص</b><small>صفحة تجمع منتجاتك وتعرّف العملاء بتجارتك.</small></div></div><div class="feature"><span>📣</span><div><b>انشر إعلانك</b><small>أضف منتجاتك وتابع رصيد منشوراتك.</small></div></div><div class="feature"><span>🤝</span><div><b>تواصل مباشر</b><small>اتفق مع البائع مباشرة على التفاصيل والتوصيل.</small></div></div></div>
-</section>
-<section id="auth-box" class="auth hidden"><h2 id="auth-title">تسجيل الدخول</h2><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><div id="password-wrap"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="new-password" placeholder="كلمة المرور"></div><div id="otp-wrap" class="hidden"><label for="otp-code">رمز التحقق المرسل إلى بريدك (6 أرقام)</label><input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div><button id="auth-submit" class="btn-gold" style="width:100%" onclick="submitAuth()">متابعة</button><button id="otp-resend" class="tab hidden" style="width:100%;margin-top:8px" onclick="resendOtp()">إعادة إرسال الرمز</button><p id="auth-message" class="muted" aria-live="polite"></p><button class="tab" onclick="hideAuth()">رجوع للسوق</button></section>
-<section id="profile" class="profile hidden">
-<div class="profile-head"><div><h2>حسابي وإعلاناتي</h2><p class="muted" id="user-email"></p></div><span class="status">حساب موحد</span></div>
-<div class="tabs"><button class="tab active" id="tab-my-products" onclick="openTab('my-products')">إعلاناتي</button><button class="tab" id="tab-subscriptions" onclick="openTab('subscriptions')">الاشتراكات</button><button class="tab" id="tab-payment" onclick="openTab('payment')">الدفع</button><button class="tab" onclick="openTab('profile-details')">بياناتي</button><button class="tab hidden" id="tab-admin" onclick="openTab('admin')">إدارة الدفع</button></div>
-<div id="my-products" class="panel"><div class="profile-head"><h3>إعلاناتي</h3><button class="btn-gold" onclick="toggleProductForm(true)">+ أضف إعلاناً</button></div><p class="muted" id="quota-info">جارٍ تحميل رصيد النشر...</p>
-<form id="product-form" class="hidden" onsubmit="createProduct(event)" style="margin-top:16px"><div class="form-grid">
-<div class="field full"><label>عنوان الإعلان</label><input id="product-name" maxlength="120" required></div>
-<div class="field"><label>القسم</label><select id="product-category" required><option value="">اختر القسم</option><option>إلكترونيات</option><option>سيارات</option><option>عقارات</option><option>ملابس</option><option>أثاث</option><option>غذائيات</option><option>حيوانات</option><option>خدمات</option><option>أخرى</option></select></div>
-<div class="field"><label>السعر بالجنيه السوداني</label><input id="product-price" type="number" min="1" required></div>
-<div class="field"><label>المدينة / الولاية</label><input id="product-city" maxlength="80"></div>
-<div class="field"><label>الحالة</label><select id="product-condition"><option>جديد</option><option selected>مستعمل</option></select></div>
-<div class="field"><label>رقم التواصل</label><input id="product-contact" type="tel" maxlength="30"></div>
-<div class="field"><label>صورة الإعلان</label><input id="product-image" type="file" accept="image/jpeg,image/png,image/webp"></div>
-<div class="field full"><label>وصف الإعلان</label><textarea id="product-description" maxlength="3000"></textarea></div></div>
-<label class="field full" style="display:flex;align-items:flex-start;gap:10px;margin-top:14px"><input id="terms-accept" type="checkbox" style="width:auto;margin-top:5px"><span>قرأت وأوافق على <a href="./terms.html" target="_blank" rel="noopener">شروط الاستخدام وسياسة النشر</a>، وأتعهد بعدم نشر محتوى مخالف.</span></label><p id="product-message" class="muted"></p><div class="actions"><button id="product-submit" class="btn-gold" type="submit">نشر الإعلان</button><button type="button" class="tab" onclick="toggleProductForm(false)">إلغاء</button></div></form>
-<div id="my-products-list" style="margin-top:16px">جارٍ تحميل إعلاناتك...</div></div>
-<div id="subscriptions" class="panel hidden"><h3>باقات النشر</h3><p class="muted">بعد استهلاك 5 إعلاناتك المجانية، اختر باقة تمنحك 30 إعلاناً شهرياً.</p><div id="plans-list" class="plans">جارٍ تحميل الباقات...</div></div>
-<div id="payment" class="panel hidden"><h3>إرسال إثبات الدفع</h3><div id="payment-instructions" class="notice" style="margin:12px 0">اختر وسيلة الدفع لعرض بيانات التحويل.</div><div class="form-grid"><div class="field"><label>الباقة المختارة</label><select id="selected-plan"></select></div><div class="field"><label>وسيلة الدفع</label><select id="payment-method"></select></div><div class="field full"><label>إيصال الدفع (صورة أو PDF)</label><input id="payment-proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div></div><p id="payment-message" class="muted"></p><button id="payment-submit" class="btn-gold" onclick="submitPayment()">إرسال طلب الاشتراك</button><div id="my-payments"></div></div>
-<div id="admin" class="panel hidden"><div id="admin-payment-management"><h3>إدارة طلبات الاشتراك</h3><p class="muted">هذه الصفحة تظهر لحساب المدير فقط. راجع إثبات التحويل قبل قبول الطلب.</p><div id="admin-stats" class="feature-strip"></div><div id="admin-payments"><div class="empty">جارٍ تحميل الطلبات...</div></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>بلاغات الإعلانات والمستخدمين</h3><p class="muted">راجع البلاغات واتخذ إجراءً مناسباً لحماية المستخدمين.</p><div id="admin-reports"><div class="empty">جارٍ تحميل البلاغات...</div></div></div>
-<div id="profile-details" class="panel hidden"><h3>بياناتي</h3><form id="profile-form" onsubmit="saveProfile(event)"><div class="form-grid"><div class="field full"><label>الاسم الظاهر</label><input id="profile-name" maxlength="100"></div><div class="field full"><label>رقم الهاتف</label><input id="profile-phone" type="tel" maxlength="30"></div></div><p id="profile-message" class="muted"></p><button id="profile-save" class="btn-gold" type="submit">حفظ البيانات</button></form><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h4>إدارة الحساب</h4><p class="muted">يمكنك طلب حذف حسابك وجميع بياناتك وإعلاناتك وصورك وإيصالات الدفع.</p><button type="button" class="btn-reject" onclick="deleteMyAccount()">حذف حسابي وبياناتي نهائياً</button><p id="delete-account-message" class="muted" aria-live="polite"></p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h4>المستخدمون المحظورون</h4><p class="muted">لن تظهر إعلانات المستخدمين الذين حظرتهم. يمكنك إلغاء الحظر في أي وقت.</p><div id="blocked-users-list"><div class="empty">جارٍ تحميل القائمة...</div></div></div>
-<button class="tab" style="margin-top:14px" onclick="hideProfile()">العودة إلى السوق</button></section>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> منصتك السودانية للتسوّق والإعلان</span>
+      <h1>كل ما تبحث عنه،<br><em>في سوق واحد.</em></h1>
+      <p>اكتشف المنتجات والعروض من مختلف مدن السودان، وتواصل مباشرة مع أصحاب الإعلانات.</p>
+      <div class="hero-search">
+        <span>⌕</span><input id="search-input" type="search" placeholder="بتفتش عن شنو؟" aria-label="ابحث عن منتج">
+        <button class="btn btn-gold" id="search-button">ابحث</button>
+      </div>
+      <div class="hero-foot"><span>🇸🇩</span> سوق سوداني • بدون وسيط توصيل</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="market-bag">س</div><span class="float-card card-a">🛍️</span><span class="float-card card-b">✦</span><span class="float-card card-c">🇸🇩</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><span class="eyebrow dark">تصفّح بسهولة</span><h2>الأقسام الرئيسية</h2></div><span class="subtle">اختار القسم المناسب</span></div>
+    <div class="category-grid" id="category-grid">
+      <button class="category" data-category="إلكترونيات"><span>📱</span><b>إلكترونيات</b></button>
+      <button class="category" data-category="سيارات"><span>🚙</span><b>سيارات</b></button>
+      <button class="category" data-category="عقارات"><span>🏡</span><b>عقارات</b></button>
+      <button class="category" data-category="ملابس وأزياء"><span>👗</span><b>ملابس وأزياء</b></button>
+      <button class="category" data-category="منزل وأثاث"><span>🛋️</span><b>منزل وأثاث</b></button>
+      <button class="category" data-category="أجهزة منزلية"><span>🧺</span><b>أجهزة منزلية</b></button>
+      <button class="category" data-category="خدمات"><span>🧰</span><b>خدمات</b></button>
+      <button class="category" data-category="أخرى"><span>✧</span><b>أقسام أخرى</b></button>
+    </div>
+  </section>
+
+  <section class="section listings-section">
+    <div class="section-heading"><div><span class="eyebrow dark">من أنحاء السودان</span><h2>أحدث الإعلانات</h2></div><button class="text-btn" id="clear-filter">عرض الكل ←</button></div>
+    <div class="filter-row"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="new">الأحدث</button></div>
+    <div class="listing-grid" id="listing-grid"><div class="empty-state"><span>✧</span><b>السوق يستعد لاستقبال إعلاناتك</b><p>ستظهر الإعلانات المنشورة هنا بعد تجهيز قاعدة البيانات.</p></div></div>
+  </section>
+
+  <section class="publish-banner">
+    <div><span class="eyebrow">عندك حاجة للبيع؟</span><h2>اعرض إعلانك وخلي السودان يشوفه</h2><p>ابدأ بخمسة إعلانات مجانية، وبعدها اختار باقة النشر المناسبة.</p></div>
+    <button class="btn btn-gold" id="publish-open">أضف إعلانك <span>←</span></button>
+  </section>
+
+  <section class="trust-grid">
+    <article><span>🔎</span><b>بحث سهل</b><p>وصل للمنتج المناسب بسرعة.</p></article>
+    <article><span>🤝</span><b>تواصل مباشر</b><p>اتفق مع المعلن مباشرة.</p></article>
+    <article><span>🛡️</span><b>مجتمع موثوق</b><p>بلاغات ومراجعة للإعلانات.</p></article>
+  </section>
 </main>
-<nav class="mobile-nav" aria-label="التنقل الرئيسي"><button onclick="openStoreHome()"><span>⌂</span>الرئيسية</button><button onclick="openSearchFromNav()"><span>⌕</span>بحث</button><button onclick="openPublishFromNav()"><span>＋</span>نشر إعلان</button><button onclick="openAccountFromNav()"><span>♙</span>حسابي</button></nav>
-<div id="product-detail" class="modal hidden"><div class="modal-card"><button class="modal-close" onclick="closeProduct()">إغلاق ✕</button><div id="detail-content"></div></div></div>
-<footer>سوقي في جيبي © جميع الحقوق محفوظة · <a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a> · <a href="./delete-account.html">حذف الحساب</a> · <a href="https://wa.me/249113031395">تواصل معنا عبر واتساب</a></footer>
-<script>
-const SUPABASE_URL="https://tzliaamiolpyglcdcqep.supabase.co";
-const SUPABASE_KEY="sb_publishable_M45TpGHPvGTNdw0IyJl3g_w5_d_zat";
-const supabaseReady=!!(window.supabase&&typeof window.supabase.createClient==="function");
-const db=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-const isNativeAndroid=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
-function requireDatabase(messageId="auth-message"){if(db)return true;const el=document.getElementById(messageId);if(el)el.textContent="تعذر تحميل مكتبة الاتصال بقاعدة البيانات. حدّث التطبيق أو أعد تثبيته بعد تنزيل النسخة الجديدة.";return false;}
-let authMode="login";
-let otpPurpose=null;
-let pendingOtpEmail="";
-function showAuth(mode){authMode=mode;otpPurpose=null;pendingOtpEmail="";document.getElementById("store").classList.add("hidden");document.getElementById("profile").classList.add("hidden");document.getElementById("auth-box").classList.remove("hidden");document.getElementById("auth-title").textContent=mode==="signup"?"إنشاء حساب جديد":"تسجيل الدخول برمز البريد";document.getElementById("password-wrap").classList.toggle("hidden",mode!=="signup");document.getElementById("otp-wrap").classList.add("hidden");document.getElementById("otp-resend").classList.add("hidden");document.getElementById("auth-submit").textContent=mode==="signup"?"إنشاء الحساب وإرسال الرمز":"إرسال رمز الدخول";document.getElementById("auth-message").textContent="";document.getElementById("password").value="";document.getElementById("otp-code").value=""}
-function hideAuth(){document.getElementById("auth-box").classList.add("hidden");document.getElementById("store").classList.remove("hidden")}
-async function submitAuth(){if(!requireDatabase())return;if(otpPurpose){await verifyEmailOtp();return}const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,message=document.getElementById("auth-message");if(!email){message.textContent="أدخل بريدك الإلكتروني أولاً.";return}message.textContent="جارٍ تنفيذ الطلب...";document.getElementById("auth-submit").disabled=true;try{if(authMode==="signup"){if(!password){message.textContent="أدخل كلمة مرور للحساب.";return}const result=await db.auth.signUp({email,password});if(result.error)throw result.error;otpPurpose="signup";pendingOtpEmail=email;document.getElementById("otp-wrap").classList.remove("hidden");document.getElementById("otp-resend").classList.remove("hidden");document.getElementById("auth-submit").textContent="تأكيد الرمز";message.textContent="أرسلنا رمز تأكيد من 6 أرقام إلى بريدك. أدخله هنا لإكمال التسجيل.";}else{const result=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(result.error)throw result.error;otpPurpose="email";pendingOtpEmail=email;document.getElementById("otp-wrap").classList.remove("hidden");document.getElementById("otp-resend").classList.remove("hidden");document.getElementById("auth-submit").textContent="تحقق وسجّل الدخول";message.textContent="أرسلنا رمز تسجيل الدخول إلى بريدك. أدخله هنا لإكمال الدخول.";}}catch(error){message.textContent=error.message||"تعذر تنفيذ الطلب. حاول مرة أخرى.";}finally{document.getElementById("auth-submit").disabled=false}}
-async function verifyEmailOtp(){if(!requireDatabase())return;const message=document.getElementById("auth-message"),token=document.getElementById("otp-code").value.trim();if(!pendingOtpEmail||!otpPurpose){message.textContent="اطلب رمزاً جديداً أولاً.";return}if(!/^\d{6}$/.test(token)){message.textContent="أدخل الرمز المكوّن من 6 أرقام.";return}message.textContent="جارٍ التحقق من الرمز...";document.getElementById("auth-submit").disabled=true;try{const result=await db.auth.verifyOtp({email:pendingOtpEmail,token,type:otpPurpose});if(result.error)throw result.error;message.textContent="تم التحقق بنجاح.";await refreshSession();}catch(error){message.textContent=error.message||"الرمز غير صحيح أو انتهت صلاحيته.";}finally{document.getElementById("auth-submit").disabled=false}}
-async function resendOtp(){if(!requireDatabase())return;const message=document.getElementById("auth-message");if(!pendingOtpEmail||!otpPurpose)return;message.textContent="جارٍ إعادة إرسال الرمز...";try{const result=otpPurpose==="signup"?await db.auth.resend({type:"signup",email:pendingOtpEmail}):await db.auth.signInWithOtp({email:pendingOtpEmail,options:{shouldCreateUser:false}});if(result.error)throw result.error;message.textContent="تم طلب إرسال رمز جديد. تحقق من بريدك."; }catch(error){message.textContent=error.message||"تعذرت إعادة الإرسال. حاول لاحقاً."}}
 
-async function refreshSession(){if(!db)return;const {data}=await db.auth.getSession(),user=data.session?.user,authBox=document.getElementById("auth-box"),store=document.getElementById("store");document.getElementById("guest-actions").classList.toggle("hidden",!!user);document.getElementById("user-actions").classList.toggle("hidden",!user);document.getElementById("user-email").textContent=user?.email||"";const adminTab=document.getElementById("tab-admin");if(adminTab){adminTab.classList.add("hidden");if(user){const {data:adminRow}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();adminTab.classList.toggle("hidden",!adminRow);}}document.getElementById("tab-subscriptions")?.classList.toggle("hidden",isNativeAndroid);document.getElementById("tab-payment")?.classList.toggle("hidden",isNativeAndroid);document.getElementById("admin-payment-management")?.classList.toggle("hidden",isNativeAndroid);if(user){authBox.classList.add("hidden");document.getElementById("profile").classList.add("hidden");store.classList.remove("hidden")}else if(authBox.classList.contains("hidden")){document.getElementById("profile").classList.add("hidden");store.classList.remove("hidden")}else{store.classList.add("hidden")}}
-async function showProfile(){if(!requireDatabase("profile-message"))return;document.getElementById("store").classList.add("hidden");document.getElementById("auth-box").classList.add("hidden");document.getElementById("profile").classList.remove("hidden");await loadProfile();loadBlockedUsers();openTab("my-products")}
-function hideProfile(){document.getElementById("profile").classList.add("hidden");document.getElementById("store").classList.remove("hidden")}
-async function loadProfile(){const message=document.getElementById("profile-message");message.textContent="جارٍ تحميل بياناتك...";const {data:sessionData}=await db.auth.getSession();const user=sessionData.session?.user;if(!user){message.textContent="سجّل الدخول أولاً.";return}document.getElementById("user-email").textContent=user.email||"";const {data,error}=await db.from("profiles").select("display_name,phone").eq("id",user.id).maybeSingle();if(error){message.textContent="تعذر تحميل الملف الشخصي: "+error.message;return}document.getElementById("profile-name").value=data?.display_name||"";document.getElementById("profile-phone").value=data?.phone||"";message.textContent=""}
-async function saveProfile(event){event.preventDefault();if(!requireDatabase("profile-message"))return;const button=document.getElementById("profile-save"),message=document.getElementById("profile-message");const displayName=document.getElementById("profile-name").value.trim(),phone=document.getElementById("profile-phone").value.trim();const {data:sessionData}=await db.auth.getSession();const user=sessionData.session?.user;if(!user){message.textContent="انتهت جلسة الدخول. سجّل الدخول من جديد.";return}if(displayName.length>100||phone.length>30){message.textContent="تحقق من طول الاسم ورقم الهاتف.";return}button.disabled=true;message.textContent="جارٍ حفظ التعديلات...";try{const {error}=await db.from("profiles").update({display_name:displayName,phone:phone||null}).eq("id",user.id);if(error)throw error;message.textContent="تم حفظ بياناتك بنجاح."}catch(error){message.textContent=error.message||"تعذر حفظ البيانات. حاول مرة أخرى."}finally{button.disabled=false}}
-function openTab(tab){
- if(isNativeAndroid&&(tab==="subscriptions"||tab==="payment")){alert("إدارة الاشتراك متاحة خارج تطبيق Google Play. يمكنك استخدام رصيدك الحالي داخل التطبيق.");return;}
- ["subscriptions","my-products","payment","profile-details","admin"].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle("hidden",id!==tab);});
- ["subscriptions","my-products","payment","admin"].forEach(id=>{const b=document.getElementById("tab-"+id);if(b)b.classList.toggle("active",id===tab);});
- if(tab==="my-products"){loadMyProducts();loadQuota();}
- if(tab==="subscriptions")loadPlans();
- if(tab==="payment"){loadPlans();loadPaymentMethods();loadMyPayments();}
- if(tab==="admin"){if(!isNativeAndroid)loadAdminPayments();loadAdminReports();}
-}
-function toggleProductForm(show){document.getElementById("product-form").classList.toggle("hidden",!show);}
-async function logout(){if(!requireDatabase())return;await db.auth.signOut();await refreshSession()}
-function toggleProductForm(show){document.getElementById("product-form").classList.toggle("hidden",!show);if(show)document.getElementById("product-name").focus();}
-async function loadMyProducts(){
- const root=document.getElementById("my-products-list");
- const {data:sessionData}=await db.auth.getSession();
- const user=sessionData.session?.user;
- if(!user){root.textContent="سجّل الدخول أولاً لعرض منتجاتك.";return;}
- root.textContent="جارٍ تحميل منتجاتك...";
- const {data,error}=await db.from("products").select("id,name,description,price_sdg,image_url,status,created_at,category,city,item_condition,contact_phone").eq("seller_id",user.id).order("created_at",{ascending:false}).limit(100);
- if(error){root.textContent="تعذر تحميل المنتجات: "+error.message;return;}
- if(!data?.length){root.innerHTML='<div class="empty">لم تضف أي منتج بعد. اضغط «إضافة منتج» لبدء أول إعلان.</div>';return;}
- root.innerHTML='<div class="products">'+data.map(p=>'<article class="product">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div style="height:120px;display:grid;place-items:center;background:#edf1f6;font-size:42px">🛍️</div>')+'<div class="product-body"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><span class="tag">'+(p.status==="published"?"منشور":p.status==="rejected"?"مرفوض":p.status==="hidden"?"مخفي من الإدارة":"قيد المراجعة")+'</span><button class="btn-reject" data-id="'+p.id+'" data-image="'+escapeHtml(p.image_url||"")+'" onclick="deleteMyProduct(this.dataset.id,this.dataset.image)">حذف الإعلان</button></div></article>').join("")+'</div>';
-}
-async function deleteMyProduct(id,imageUrl){
- if(!confirm("حذف هذا الإعلان نهائياً؟ لا يمكن التراجع عن ذلك."))return;
- const {data:s}=await db.auth.getSession(),user=s.session?.user;if(!user)return;
- const {error}=await db.from("products").delete().eq("id",id).eq("seller_id",user.id);
- if(error){alert("تعذر حذف الإعلان: "+error.message);return;}
- if(imageUrl){const marker="/storage/v1/object/public/product-images/";const pos=imageUrl.indexOf(marker);if(pos>=0){const path=decodeURIComponent(imageUrl.slice(pos+marker.length));const removed=await db.storage.from("product-images").remove([path]);if(removed.error)alert("تم حذف الإعلان، لكن تعذر حذف الصورة من التخزين.");}}
- await loadMyProducts();await loadQuota();await loadProducts();
-}
-async function createProduct(event){
- event.preventDefault();
- const message=document.getElementById("product-message"),button=document.getElementById("product-submit");
- const name=document.getElementById("product-name").value.trim(),description=document.getElementById("product-description").value.trim(),price=Number(document.getElementById("product-price").value),file=document.getElementById("product-image").files[0];
- const {data:sessionData}=await db.auth.getSession(),user=sessionData.session?.user;
- if(!user){message.textContent="سجّل الدخول أولاً.";return;}
- if(!document.getElementById("terms-accept").checked){message.textContent="يجب الموافقة على شروط الاستخدام قبل نشر الإعلان.";return;}
- if(!name||!Number.isSafeInteger(price)||price<1){message.textContent="أدخل عنواناً وسعراً صحيحاً.";return;}
- if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)){message.textContent="الصورة يجب أن تكون JPG أو PNG أو WebP وبحجم أقصى 5MB.";return;}
- button.disabled=true;message.textContent="جارٍ نشر الإعلان...";let imageUrl=null,uploadedPath=null;
- try{
-  const accepted=await db.rpc("accept_terms_of_use");if(accepted.error)throw accepted.error;
-  if(file){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";uploadedPath=user.id+"/"+crypto.randomUUID()+"."+ext;const up=await db.storage.from("product-images").upload(uploadedPath,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;imageUrl=db.storage.from("product-images").getPublicUrl(uploadedPath).data.publicUrl;}
-  const result=await db.rpc("publish_product",{p_name:name,p_description:description,p_price_sdg:price,p_image_url:imageUrl,p_category:document.getElementById("product-category").value,p_city:document.getElementById("product-city").value,p_item_condition:document.getElementById("product-condition").value,p_contact_phone:document.getElementById("product-contact").value});
-  if(result.error)throw result.error;
-  document.getElementById("product-form").reset();message.textContent="تم نشر إعلانك بنجاح.";await loadProducts();await loadMyProducts();await loadQuota();
- }catch(error){if(uploadedPath)await db.storage.from("product-images").remove([uploadedPath]);const detail=String(error.message||"");message.textContent=isNativeAndroid&&(/انتهى رصيد المنشورات|استهلكت منشورات/.test(detail))?"انتهى رصيدك المجاني. اشترك من موقع سوقي في جيبي ثم ارجع إلى التطبيق لمواصلة النشر.":(detail||"تعذر نشر الإعلان.");}
- finally{button.disabled=false;}
-}
-let loadedProducts=[];
-let activeProductFilter="";
-let newestFirst=true;
-function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function formatPrice(value){return new Intl.NumberFormat("ar-SD").format(Number(value)||0)+" ج.س";}
-function renderProducts(){
- const term=document.getElementById("search").value.trim().toLowerCase();
- let rows=loadedProducts.filter(p=>{const hay=[p.name,p.description,p.category,p.city].join(" ").toLowerCase();return hay.includes(term)&&(!activeProductFilter||String(p.category||"").includes(activeProductFilter));});
- if(newestFirst)rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
- const root=document.getElementById("products");
- if(!rows.length){root.innerHTML='<div class="empty" style="grid-column:1/-1">'+(loadedProducts.length?'لا توجد نتائج مطابقة.':'لا توجد إعلانات منشورة حالياً.')+'</div>';return;}
- root.innerHTML=rows.map(p=>{const img=p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'" loading="lazy">':'<div style="height:165px;display:grid;place-items:center;background:#edf1f6;font-size:48px">🛍️</div>';return '<article class="product" onclick="openProduct(\''+p.id+'\')">'+img+'<div class="product-body"><span class="tag">'+escapeHtml(p.category||"إعلان")+'</span><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><div class="meta"><span>'+escapeHtml(p.city||"السودان")+'</span><span>'+escapeHtml(p.item_condition||"")+'</span></div></div></article>';}).join("");
-}
-async function loadProducts(){
- const root=document.getElementById("products");
- if(!db){root.innerHTML='<div class="empty" style="grid-column:1/-1">مكتبة الاتصال بقاعدة البيانات غير متاحة في هذه النسخة. يرجى تحديث التطبيق.</div>';return;}
- try{
-  const {data,error}=await db.from("products").select("id,seller_id,name,description,price_sdg,image_url,created_at,category,city,item_condition,contact_phone").eq("status","published").order("created_at",{ascending:false}).limit(60);
-  if(error)throw error;
-  loadedProducts=data||[];
-  renderProducts();
- }catch(error){
-  root.innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل المنتجات حالياً. حاول تحديث الصفحة لاحقاً.</div>';
-  console.error("loadProducts:",error);
- }
-}
-function filterProducts(){renderProducts();}
-function filterByCategory(category){activeProductFilter=category;document.getElementById("search").value="";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});}
-function clearProductFilter(){activeProductFilter="";newestFirst=false;document.getElementById("search").value="";document.getElementById("filter-all").classList.add("active");document.getElementById("filter-new").classList.remove("active");renderProducts();}
-function sortNewest(){activeProductFilter="";newestFirst=true;document.getElementById("filter-new").classList.add("active");document.getElementById("filter-all").classList.remove("active");renderProducts();}
-if(db){db.auth.onAuthStateChange(()=>{setTimeout(()=>refreshSession(),0);});refreshSession();loadProducts();}else{document.getElementById("products").innerHTML='<div class="empty" style="grid-column:1/-1">تعذر بدء الاتصال بقاعدة البيانات. أعد تشغيل التطبيق أو حدّثه.</div>';console.error("Supabase SDK did not load.");}
+<footer><div class="footer-brand">سوقي في جيبي <span>🇸🇩</span></div><p>السوق السوداني بين يديك</p><div class="footer-links"><a href="./terms.html">الشروط والأحكام</a><a href="./privacy.html">الخصوصية</a></div><small>© <span id="year"></span> سوقي في جيبي</small></footer>
 
-async function loadQuota(){const el=document.getElementById("quota-info");const {data:s}=await db.auth.getSession(),u=s.session?.user;if(!u)return;const {data}=await db.from("sellers").select("free_posts_remaining").eq("id",u.id).maybeSingle();const {data:subs}=await db.from("subscriptions").select("monthly_posts_remaining,period_ends_at,ends_at,subscription_plans(monthly_posts)").eq("seller_id",u.id).eq("status","active").gt("ends_at",new Date().toISOString());const now=Date.now();const monthly=(subs||[]).reduce((n,x)=>n+(x.period_ends_at&&new Date(x.period_ends_at).getTime()<=now?(x.subscription_plans?.monthly_posts||30):(x.monthly_posts_remaining||0)),0);el.textContent="الإعلانات المجانية المتبقية: "+(data?.free_posts_remaining??0)+" · رصيد النشر لهذه الدورة الشهرية: "+monthly;}
-async function loadPlans(){const {data,error}=await db.from("subscription_plans").select("id,name,duration_months,price_sdg,monthly_posts").eq("active",true).order("duration_months");const root=document.getElementById("plans-list"),sel=document.getElementById("selected-plan");if(error){root.textContent=error.message;return;}sel.innerHTML="";(data||[]).forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name+" — "+formatPrice(p.price_sdg);sel.appendChild(o);});root.innerHTML=(data||[]).map(p=>'<div class="plan"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><p>'+p.duration_months+' شهر · '+p.monthly_posts+' إعلاناً شهرياً</p><button onclick="choosePlan(\''+p.id+'\')">اختر الباقة</button></div>').join("");}
-function choosePlan(id){document.getElementById("selected-plan").value=id;openTab("payment");}
-async function loadPaymentMethods(){const {data,error}=await db.from("payment_methods").select("code,name,account_number,account_holder").eq("active",true).order("display_order");const sel=document.getElementById("payment-method");if(error){document.getElementById("payment-message").textContent=error.message;return;}window.paymentMethodsCache=data||[];sel.innerHTML=window.paymentMethodsCache.map(m=>'<option value="'+escapeHtml(m.code)+'">'+escapeHtml(m.name)+(m.account_number?' — '+escapeHtml(m.account_number):'')+'</option>').join("");sel.onchange=renderPaymentInstructions;renderPaymentInstructions();}
-async function submitPayment(){const msg=document.getElementById("payment-message"),btn=document.getElementById("payment-submit"),file=document.getElementById("payment-proof").files[0],plan=document.getElementById("selected-plan").value,method=document.getElementById("payment-method").value;const {data:s}=await db.auth.getSession(),u=s.session?.user;if(!u){msg.textContent="سجّل الدخول أولاً.";return;}if(!file||!plan||!method){msg.textContent="اختر الباقة ووسيلة الدفع وارفع الإيصال.";return;}if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp","application/pdf"].includes(file.type)){msg.textContent="الإيصال يجب أن يكون صورة أو PDF بحجم أقصى 5MB.";return;}btn.disabled=true;msg.textContent="جارٍ إرسال الطلب...";const ext=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=u.id+"/"+crypto.randomUUID()+"."+ext;try{const up=await db.storage.from("payment-proofs").upload(path,file,{contentType:file.type});if(up.error)throw up.error;const r=await db.rpc("create_payment_request",{p_plan_id:plan,p_payment_method_code:method,p_proof_path:path});if(r.error)throw r.error;msg.textContent="تم إرسال طلب الاشتراك للمراجعة.";document.getElementById("payment-proof").value="";await loadMyPayments();}catch(e){await db.storage.from("payment-proofs").remove([path]);msg.textContent=e.message||"تعذر إرسال الطلب.";}finally{btn.disabled=false;}}
-async function loadMyPayments(){const root=document.getElementById("my-payments"),{data:s}=await db.auth.getSession(),u=s.session?.user;if(!u)return;const {data,error}=await db.from("payment_requests").select("amount_sdg,status,created_at,plan_id").eq("seller_id",u.id).order("created_at",{ascending:false}).limit(20);if(error){root.textContent="تعذر تحميل طلبات الدفع.";return;}root.innerHTML='<h4>طلبات الدفع</h4>'+((data||[]).map(p=>'<p class="muted">'+escapeHtml(p.plan_id||"باقة")+' · '+formatPrice(p.amount_sdg)+' · '+(p.status==="approved"?"مقبول":p.status==="rejected"?"مرفوض":"قيد المراجعة")+'</p>').join("")||'<p class="muted">لا توجد طلبات سابقة.</p>');}
-function openProduct(id){
- const p=loadedProducts.find(x=>x.id===id);if(!p)return;
- const phone=String(p.contact_phone||"").replace(/[^0-9]/g,"");
- const contact=phone?'<a class="detail-contact" href="https://wa.me/'+(phone.startsWith("0")?"249"+phone.slice(1):phone)+'" target="_blank" rel="noopener">تواصل عبر واتساب</a>':'<p class="muted">لم يضف المعلن رقم تواصل.</p>';
- const img=p.image_url?'<img class="detail-image" src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':"";
- const moderation='<div class="moderation-actions"><button class="tab" data-id="'+p.id+'" onclick="reportProduct(this.dataset.id)">الإبلاغ عن الإعلان</button><button class="tab" data-id="'+p.seller_id+'" onclick="reportSeller(this.dataset.id)">الإبلاغ عن المعلن</button><button class="btn-reject" data-id="'+p.seller_id+'" onclick="blockSeller(this.dataset.id)">حظر المعلن</button></div>';
- document.getElementById("detail-content").innerHTML=img+'<span class="tag">'+escapeHtml(p.category||"إعلان")+'</span><h2 id="detail-title">'+escapeHtml(p.name)+'</h2><div class="price">'+formatPrice(p.price_sdg)+'</div><p class="muted">'+escapeHtml(p.description||"لا يوجد وصف إضافي.")+'</p><p class="muted">الموقع: '+escapeHtml(p.city||"السودان")+' · الحالة: '+escapeHtml(p.item_condition||"غير محدد")+'</p>'+contact+moderation;
- document.getElementById("product-detail").classList.remove("hidden");
-}
-function closeProduct(){document.getElementById("product-detail").classList.add("hidden");}
+<nav class="mobile-nav" aria-label="التنقل">
+  <button class="nav-item active" data-go="home"><span>⌂</span>الرئيسية</button>
+  <button class="nav-item" data-go="search"><span>⌕</span>بحث</button>
+  <button class="nav-item publish-nav" data-go="publish"><span>＋</span>إعلان</button>
+  <button class="nav-item" data-go="account"><span>♙</span>حسابي</button>
+</nav>
 
-async function sendContentReport(productId,reportedUserId,productTitle){
- const {data:s}=await db.auth.getSession(),user=s.session?.user;
- if(!user){showAuth("login");return;}
- if(reportedUserId===user.id){alert("لا يمكنك الإبلاغ عن إعلانك أو حسابك.");return;}
- const reason=prompt("سبب البلاغ: احتيال / سلعة ممنوعة / إعلان مضلل / محتوى مسيء / انتحال / أخرى");
- if(!reason||!reason.trim())return;
- const details=prompt("تفاصيل إضافية (اختياري):")||null;
- const {error}=await db.from("content_reports").insert({reporter_user_id:user.id,reported_user_id:reportedUserId,product_id:productId,product_title:productTitle||null,reason:reason.trim().slice(0,120),details:details?details.slice(0,1000):null});
- if(error){alert("تعذر إرسال البلاغ: "+error.message);return;}
- alert("تم استلام البلاغ. سيقوم فريق الإدارة بمراجعته.");
-}
-async function reportProduct(id){const p=loadedProducts.find(x=>x.id===id);if(p)await sendContentReport(p.id,p.seller_id,p.name);}
-async function reportSeller(id){const p=loadedProducts.find(x=>x.seller_id===id);await sendContentReport(null,id,p?p.name:null);}
-async function blockSeller(id){
- const {data:s}=await db.auth.getSession(),user=s.session?.user;
- if(!user){showAuth("login");return;}
- if(id===user.id){alert("لا يمكنك حظر حسابك.");return;}
- if(!confirm("حظر هذا المعلن؟ ستختفي جميع إعلاناته من قائمتك ويمكنك إلغاء الحظر لاحقاً."))return;
- const {error}=await db.from("blocked_users").upsert({blocker_user_id:user.id,blocked_user_id:id},{onConflict:"blocker_user_id,blocked_user_id",ignoreDuplicates:true});
- if(error){alert("تعذر حظر المعلن: "+error.message);return;}
- loadedProducts=loadedProducts.filter(p=>p.seller_id!==id);renderProducts();closeProduct();await loadBlockedUsers();
- alert("تم حظر المعلن وإخفاء إعلاناته من قائمتك.");
-}
-async function loadBlockedUsers(){
- const root=document.getElementById("blocked-users-list");if(!root||!db)return;
- const {data:s}=await db.auth.getSession(),user=s.session?.user;
- if(!user){root.textContent="سجّل الدخول لعرض القائمة.";return;}
- const {data,error}=await db.from("blocked_users").select("blocked_user_id,created_at").eq("blocker_user_id",user.id).order("created_at",{ascending:false});
- if(error){root.textContent="تعذر تحميل القائمة: "+error.message;return;}
- if(!data||!data.length){root.innerHTML='<div class="empty">لا يوجد مستخدمون محظورون.</div>';return;}
- root.innerHTML=data.map(x=>'<div class="blocked-row"><span>معلن محظور · '+escapeHtml(x.blocked_user_id.slice(0,8))+'</span><button class="tab" data-id="'+x.blocked_user_id+'" onclick="unblockSeller(this.dataset.id)">إلغاء الحظر</button></div>').join("");
-}
-async function unblockSeller(id){
- const {data:s}=await db.auth.getSession(),user=s.session?.user;if(!user)return;
- const {error}=await db.from("blocked_users").delete().eq("blocker_user_id",user.id).eq("blocked_user_id",id);
- if(error){alert("تعذر إلغاء الحظر: "+error.message);return;}
- await loadBlockedUsers();await loadProducts();
-}
-async function loadAdminReports(){
- const root=document.getElementById("admin-reports");if(!root||!db)return;
- const {data:s}=await db.auth.getSession(),user=s.session?.user;if(!user){root.textContent="سجّل الدخول بحساب المدير.";return;}
- const {data:adminRow}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- if(!adminRow){root.textContent="هذه الصفحة مخصصة للمدير فقط.";return;}
- const {data,error}=await db.from("content_reports").select("id,reporter_user_id,reported_user_id,product_id,product_title,reason,details,status,created_at").eq("status","pending").order("created_at",{ascending:false}).limit(100);
- if(error){root.textContent="تعذر تحميل البلاغات: "+error.message;return;}
- if(!data||!data.length){root.innerHTML='<div class="empty">لا توجد بلاغات معلقة حالياً.</div>';return;}
- root.innerHTML=data.map(x=>'<article class="admin-card"><b>'+escapeHtml(x.product_title||"بلاغ عن مستخدم")+'</b><p class="muted">السبب: '+escapeHtml(x.reason)+'</p><p class="muted">'+escapeHtml(x.details||"لا توجد تفاصيل إضافية")+'</p><p class="muted">رقم الإعلان: '+escapeHtml(x.product_id||"—")+' · المعلن: '+escapeHtml(x.reported_user_id||"—")+'</p><p class="muted">تاريخ البلاغ: '+new Date(x.created_at).toLocaleString("ar-SD")+'</p><div class="admin-actions">'+(x.product_id?'<button class="btn-reject" data-id="'+x.id+'" data-action="hide_listing" onclick="moderateReport(this.dataset.id,this.dataset.action)">إخفاء الإعلان</button>':"")+(x.reported_user_id?'<button class="btn-reject" data-id="'+x.id+'" data-action="suspend_user" onclick="moderateReport(this.dataset.id,this.dataset.action)">إيقاف المعلن</button>':"")+'<button class="tab" data-id="'+x.id+'" data-action="dismiss" onclick="moderateReport(this.dataset.id,this.dataset.action)">رفض البلاغ</button></div></article>').join("");
-}
-async function moderateReport(id,action){
- const labels={hide_listing:"إخفاء الإعلان",suspend_user:"إيقاف حساب المعلن",dismiss:"رفض البلاغ"};
- if(!confirm("تأكيد الإجراء: "+labels[action]+"؟"))return;
- const {error}=await db.rpc("admin_moderate_content_report",{p_report_id:id,p_action:action});
- if(error){alert("تعذر تنفيذ الإجراء: "+error.message);return;}
- alert("تمت مراجعة البلاغ.");await loadAdminReports();await loadProducts();
-}
+<div class="modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal-card">
+    <button class="close-btn" data-close="auth-modal" aria-label="إغلاق">×</button>
+    <div class="modal-emblem">س</div><span class="eyebrow dark">أهلاً بيك في سوقي</span>
+    <h2 id="auth-title">إنشاء حساب جديد</h2><p class="modal-intro">سجّل بحسابك لتتابع إعلاناتك وتنشر في السوق.</p>
+    <form id="auth-form">
+      <label for="auth-name" id="name-label">الاسم</label><input id="auth-name" autocomplete="name" placeholder="الاسم الكامل">
+      <label for="auth-email">البريد الإلكتروني</label><input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com">
+      <label for="auth-password">كلمة المرور</label><input id="auth-password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 أحرف على الأقل">
+      <button class="btn btn-gold btn-wide" id="auth-submit" type="submit">إنشاء الحساب</button>
+    </form>
+    <p class="form-message" id="auth-message" aria-live="polite"></p>
+    <p class="switch-auth" id="switch-auth">عندك حساب؟ <button type="button" id="switch-auth-button">سجّل دخول</button></p>
+    <p class="tiny-note">بإنشاء الحساب أنت توافق على <a href="./terms.html">شروط الاستخدام</a>.</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+  <div class="modal-card profile-card">
+    <button class="close-btn" data-close="profile-modal" aria-label="إغلاق">×</button>
+    <span class="eyebrow dark">مساحتك الخاصة</span><h2 id="profile-title">حسابي</h2><p id="profile-email" class="subtle"></p>
+    <div class="profile-menu">
+      <button id="my-listings"><span>▤</span><span><b>إعلاناتي</b><small>تابع إعلاناتك المنشورة</small></span><strong>←</strong></button>
+      <button id="my-subscriptions"><span>✦</span><span><b>باقات النشر</b><small>5 إعلانات مجانية ثم اشتراك</small></span><strong>←</strong></button>
+      <button id="settings-open"><span>⚙</span><span><b>الإعدادات</b><small>المظهر واللغة والعملة</small></span><strong>←</strong></button>
+    </div>
+    <button class="btn btn-danger btn-wide" id="logout-button">تسجيل الخروج</button>
+  </div>
+</div>
 
 
-
-function renderPaymentInstructions(){
- const m=(window.paymentMethodsCache||[]).find(x=>x.code===document.getElementById("payment-method").value),el=document.getElementById("payment-instructions");
- if(!el)return;
- if(!m){el.textContent="لا توجد وسيلة دفع متاحة حالياً.";return;}
- el.innerHTML="<b>"+escapeHtml(m.name)+"</b><br>رقم الحساب / التحويل: <b>"+escapeHtml(m.account_number)+"</b><br>اسم المستفيد: <b>"+escapeHtml(m.account_holder)+"</b><br><small>حوّل قيمة الباقة ثم أرفق صورة الإيصال أو ملف PDF.</small>";
-}
-async function loadAdminPayments(){
- const root=document.getElementById("admin-payments"),stats=document.getElementById("admin-stats");
- if(!root||!db)return;
- root.innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
- const {data:sessionData}=await db.auth.getSession(),user=sessionData.session?.user;
- if(!user){root.textContent="سجّل الدخول بحساب المدير.";return;}
- const {data:adminRow,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
- if(adminError||!adminRow){root.innerHTML='<div class="empty">هذه الصفحة مخصصة للمدير فقط.</div>';return;}
- const {data,error}=await db.from("payment_requests").select("id,seller_id,amount_sdg,status,created_at,proof_path,plan_id,payment_method_code,sellers(full_name,phone),subscription_plans(name,duration_months),payment_methods(name,account_number,account_holder)").order("created_at",{ascending:false}).limit(100);
- if(error){root.innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escapeHtml(error.message)+'</div>';return;}
- const rows=data||[],pending=rows.filter(x=>x.status==="pending").length,approved=rows.filter(x=>x.status==="approved").length;
- stats.innerHTML='<div class="feature"><div><b>'+rows.length+'</b><small>كل الطلبات</small></div></div><div class="feature"><div><b>'+pending+'</b><small>بانتظار المراجعة</small></div></div><div class="feature"><div><b>'+approved+'</b><small>طلبات مقبولة</small></div></div>';
- if(!rows.length){root.innerHTML='<div class="empty">لا توجد طلبات دفع حتى الآن.</div>';return;}
- root.innerHTML=rows.map(x=>'<article class="admin-card" id="payment-'+x.id+'"><div class="profile-head"><b>'+escapeHtml(x.sellers?.full_name||"مستخدم")+'</b><span class="tag">'+(x.status==="pending"?"قيد المراجعة":x.status==="approved"?"مقبول":"مرفوض")+'</span></div><p class="muted">الباقة: '+escapeHtml(x.subscription_plans?.name||x.plan_id||"—")+' · المبلغ: '+formatPrice(x.amount_sdg)+'</p><p class="muted">وسيلة الدفع: '+escapeHtml(x.payment_methods?.name||x.payment_method_code||"—")+' · الهاتف: '+escapeHtml(x.sellers?.phone||"غير مسجل")+'</p><p class="muted">التاريخ: '+new Date(x.created_at).toLocaleString("ar-SD")+'</p><div id="proof-'+x.id+'" class="muted">جارٍ تجهيز رابط الإيصال...</div>'+(x.status==="pending"?'<div class="admin-actions"><button class="btn-approve" onclick="reviewPayment(\''+x.id+'\',\'approved\')">قبول وتفعيل الاشتراك</button><button class="btn-reject" onclick="reviewPayment(\''+x.id+'\',\'rejected\')">رفض الطلب</button></div>':"")+'</article>').join("");
- for(const x of rows){
-  if(!x.proof_path)continue;
-  const {data:link,error:linkError}=await db.storage.from("payment-proofs").createSignedUrl(x.proof_path,900);
-  const target=document.getElementById("proof-"+x.id);
-  if(target)target.innerHTML=linkError?"تعذر فتح الإيصال":'<a href="'+escapeHtml(link.signedUrl)+'" target="_blank" rel="noopener">عرض إيصال الدفع (رابط آمن مؤقت)</a>';
- }
-}
-async function reviewPayment(id,decision){
- if(!confirm(decision==="approved"?"تأكيد قبول الدفع وتفعيل الاشتراك؟":"تأكيد رفض طلب الدفع؟"))return;
- const {data,error}=await db.rpc("admin_review_payment_request",{p_request_id:id,p_decision:decision});
- if(error){alert(error.message||"تعذرت مراجعة الطلب.");return;}
- alert(decision==="approved"?"تم قبول الدفع وتفعيل الاشتراك.":"تم رفض طلب الدفع.");
- await loadAdminPayments();
-}
-function goHome(){hideAuth();hideProfile();document.getElementById("store").scrollIntoView({behavior:"smooth"});}
-function focusSearch(){goHome();setTimeout(()=>document.getElementById("search").focus(),150);}
-function goPublish(){db.auth.getSession().then(({data})=>{if(!data.session?.user){showAuth("login");return;}showProfile().then(()=>{toggleProductForm(true);document.getElementById("product-form").scrollIntoView({behavior:"smooth"});});});}
-function goAccount(){db.auth.getSession().then(({data})=>data.session?.user?showProfile():showAuth("login"));}
-async function deleteMyAccount(){const msg=document.getElementById("delete-account-message");if(!confirm("هل تريد حذف حسابك نهائياً؟ سيتم حذف إعلاناتك وبياناتك وصورك وإيصالات الدفع، ولا يمكن التراجع عن ذلك."))return;if(!confirm("تأكيد أخير: حذف الحساب الآن؟"))return;msg.textContent="جارٍ حذف الحساب والبيانات المرتبطة...";try{const {data,error}=await db.functions.invoke("delete-account");if(error)throw error;if(!data?.success)throw new Error(data?.error||"لم يكتمل حذف الحساب.");await db.auth.signOut({scope:"local"});hideProfile();await refreshSession();alert("تم حذف حسابك والبيانات المرتبطة به.");}catch(error){msg.textContent=error.message||"تعذر حذف الحساب. حاول مرة أخرى.";}}
-function openStoreHome(){goHome();}
-function openSearchFromNav(){focusSearch();}
-function openPublishFromNav(){goPublish();}
-function openAccountFromNav(){goAccount();}
-
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Service worker:", error))); }
-</script>
-</body></html>
+<div class="modal hidden" id="publish-modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+  <div class="modal-card">
+    <button class="close-btn" data-close="publish-modal" aria-label="إغلاق">×</button>
+    <span class="eyebrow dark">أضف إعلانك للسوق</span><h2 id="publish-title">إعلان جديد</h2>
+    <p class="modal-intro" id="quota-label">لديك 5 إعلانات مجانية عند بدء الاستخدام.</p>
+    <form id="publish-form">
+      <label for="listing-name">عنوان الإعلان</label><input id="listing-name" required maxlength="120" placeholder="مثلاً: هاتف سامسونج بحالة ممتازة">
+      <label for="listing-category">القسم</label><select id="listing-category" required><option value="">اختر القسم</option><option>إلكترونيات</option><option>سيارات</option><option>عقارات</option><option>ملابس وأزياء</option><option>منزل وأثاث</option><option>أجهزة منزلية</option><option>خدمات</option><option>أخرى</option></select>
+      <div class="form-two"><div><label for="listing-price">السعر بالجنيه السوداني</label><input id="listing-price" type="number" min="0" required></div><div><label for="listing-city">المدينة / الولاية</label><input id="listing-city" maxlength="80" placeholder="الخرطوم"></div></div>
+      <div class="form-two"><div><label for="listing-condition">الحالة</label><select id="listing-condition"><option>جديد</option><option selected>مستعمل</option></select></div><div><label for="listing-phone">رقم التواصل</label><input id="listing-phone" type="tel" maxlength="30"></div></div>
+      <label for="listing-description">وصف الإعلان</label><textarea id="listing-description" rows="3" maxlength="3000" placeholder="اكتب تفاصيل المنتج..."></textarea>
+      <label for="listing-image">صورة الإعلان</label><input id="listing-image" type="file" accept="image/jpeg,image/png,image/webp">
+      <button class="btn btn-gold btn-wide" id="publish-submit" type="submit">إرسال الإعلان للمراجعة</button>
+    </form><p class="form-message" id="publish-message" aria-live="polite"></p>
+  </div>
+</div>
+<div class="modal hidden" id="listings-modal" role="dialog" aria-modal="true" aria-labelledby="listings-title">
+  <div class="modal-card"><button class="close-btn" data-close="listings-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">إدارة إعلاناتك</span><h2 id="listings-title">إعلاناتي</h2><div id="my-listings-content" class="my-listings-content">جارٍ التحميل...</div></div>
+</div>
+<div class="modal hidden" id="plans-modal" role="dialog" aria-modal="true" aria-labelledby="plans-title">
+  <div class="modal-card"><button class="close-btn" data-close="plans-modal" aria-label="إغلاق">×</button><span class="eyebrow dark">مساحة أكبر لتجارتك</span><h2 id="plans-title">باقات النشر</h2><p class="modal-intro">5 إعلانات مجانية مرة واحدة، وبعدها 30 إعلاناً شهرياً مع الاشتراك.</p><div id="plans-content" class="plans-content">جارٍ تحميل الباقات...</div><p class="form-message">إرسال إيصالات الدفع وتفعيل الاشتراك سيظهران بعد إدخال بيانات وسائل الدفع المعتمدة.</p></div>
+</div>
+\n<div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
