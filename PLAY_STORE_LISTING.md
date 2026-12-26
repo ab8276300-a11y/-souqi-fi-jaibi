@@ -45,10 +45,14 @@ Review the actual SDK behavior and complete the Play Console Data safety form ac
 ## User-generated content safeguards
 The app hosts public marketplace listings. It includes mandatory Terms of Use acceptance before publishing, separate report actions for listings and advertisers, user blocking and unblocking, and an admin report-review queue. The operator must actively monitor reports and remove prohibited listings or suspend abusive accounts. The policy requires ongoing moderation, not just these UI controls.
 
-## Assets still required in Play Console
-- App icon (512 × 512 PNG).
-- Feature graphic (1024 × 500).
-- At least two phone screenshots showing the actual app.
+## Assets and release steps still required in Play Console
+- App icon (512 × 512 PNG) is already in the repository as `icon-512.png`; verify it in the Play Console preview.
+- Feature graphic (1024 × 500) still needs to be prepared.
+- At least two phone screenshots showing the actual app still need to be captured on a real device or emulator after end-to-end testing.
 - Store listing contact email and website.
 - Content rating questionnaire, app access instructions, target audience, ads declaration, and Data safety form.
 - Upload the signed Android App Bundle and complete Play App Signing enrollment.
+
+- If the Play developer account is a personal account created after 13 November 2023, run a closed test with at least 12 testers continuously opted in for 14 days before applying for production access.
+- Upload the signed AAB and enroll in Play App Signing; keep the upload keystore and passwords backed up securely.
+- Complete the app content, target audience, content rating, ads declaration, Data safety, app access and contact details in Play Console.
