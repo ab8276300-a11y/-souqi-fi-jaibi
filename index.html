@@ -104,7 +104,15 @@ async function loadMyProducts(){
  const {data,error}=await db.from("products").select("id,name,description,price_sdg,image_url,status,created_at,category,city,item_condition,contact_phone").eq("seller_id",user.id).order("created_at",{ascending:false}).limit(100);
  if(error){root.textContent="تعذر تحميل المنتجات: "+error.message;return;}
  if(!data?.length){root.innerHTML='<div class="empty">لم تضف أي منتج بعد. اضغط «إضافة منتج» لبدء أول إعلان.</div>';return;}
- root.innerHTML='<div class="products">'+data.map(p=>'<article class="product">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div style="height:120px;display:grid;place-items:center;background:#edf1f6;font-size:42px">🛍️</div>')+'<div class="product-body"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><span class="tag">'+(p.status==="published"?"منشور":p.status==="rejected"?"مرفوض":"قيد المراجعة")+'</span></div></article>').join("")+'</div>';
+ root.innerHTML='<div class="products">'+data.map(p=>'<article class="product">'+(p.image_url?'<img src="'+escapeHtml(p.image_url)+'" alt="'+escapeHtml(p.name)+'">':'<div style="height:120px;display:grid;place-items:center;background:#edf1f6;font-size:42px">🛍️</div>')+'<div class="product-body"><h3>'+escapeHtml(p.name)+'</h3><div class="price">'+formatPrice(p.price_sdg)+'</div><span class="tag">'+(p.status==="published"?"منشور":p.status==="rejected"?"مرفوض":p.status==="hidden"?"مخفي من الإدارة":"قيد المراجعة")+'</span><button class="btn-reject" data-id="'+p.id+'" data-image="'+escapeHtml(p.image_url||"")+'" onclick="deleteMyProduct(this.dataset.id,this.dataset.image)">حذف الإعلان</button></div></article>').join("")+'</div>';
+}
+async function deleteMyProduct(id,imageUrl){
+ if(!confirm("حذف هذا الإعلان نهائياً؟ لا يمكن التراجع عن ذلك."))return;
+ const {data:s}=await db.auth.getSession(),user=s.session?.user;if(!user)return;
+ const {error}=await db.from("products").delete().eq("id",id).eq("seller_id",user.id);
+ if(error){alert("تعذر حذف الإعلان: "+error.message);return;}
+ if(imageUrl){const marker="/storage/v1/object/public/product-images/";const pos=imageUrl.indexOf(marker);if(pos>=0){const path=decodeURIComponent(imageUrl.slice(pos+marker.length));const removed=await db.storage.from("product-images").remove([path]);if(removed.error)alert("تم حذف الإعلان، لكن تعذر حذف الصورة من التخزين.");}}
+ await loadMyProducts();await loadQuota();await loadProducts();
 }
 async function createProduct(event){
  event.preventDefault();
