@@ -58,6 +58,9 @@ jobs:
           ls -la www
           test -s www/supabase.js
 
+      - name: Validate JavaScript
+        run: node --check script.js
+
       - name: Generate Android project
         run: npx cap add android
 
