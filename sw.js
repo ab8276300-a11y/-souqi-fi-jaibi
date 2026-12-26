@@ -1,10 +1,10 @@
-const CACHE_NAME = "souqi-shell-v9";
+const CACHE_NAME = "souqi-shell-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./auth-callback.html",
-  "./style.css?v=3",
-  "./script.js?v=3",
+  "./style.css?v=4",
+  "./script.js?v=4",
   "./privacy.html",
   "./delete-account.html",
   "./terms.html",
