@@ -4,7 +4,7 @@
   "private": true,
   "description": "Souqi Fi Jaibi Sudanese marketplace Android wrapper",
   "scripts": {
-    "android:prepare": "mkdir -p www && cp index.html privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/ && cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js && npx cap sync android",
+    "android:prepare": "mkdir -p www && cp index.html auth-callback.html script.js style.css privacy.html delete-account.html terms.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png www/ && cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js && npx cap sync android",
     "android:debug": "cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
