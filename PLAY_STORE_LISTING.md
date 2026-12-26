@@ -9,6 +9,7 @@
 - Contact: https://wa.me/249113031395
 - Privacy policy URL after GitHub Pages is enabled: https://ab8276300-a11y.github.io/-souqi-fi-jaibi/privacy.html
 - Account deletion URL after GitHub Pages is enabled: https://ab8276300-a11y.github.io/-souqi-fi-jaibi/delete-account.html
+- Terms of Use URL after GitHub Pages is enabled: https://ab8276300-a11y.github.io/-souqi-fi-jaibi/terms.html
 
 ## Full description
 سوقي في جيبي هو سوق إلكتروني سوداني يجمع الإعلانات والمنتجات المتنوعة في مكان واحد.
@@ -34,9 +35,15 @@ The app uses Supabase for authentication, database, and file storage.
 - Product photos and ad details are visible to other users. A phone number is visible when a user chooses to include it in a public ad.
 - No advertising SDK is included.
 - The Android Google Play build does not collect payment proofs or provide in-app subscription purchases; payment proof upload is available on the website version.
+- Terms of Use are accepted before users can publish.
+- Users can report listings and advertisers, block advertisers, and unblock them from their account.
+- Admins can review reports, hide listings, or suspend advertisers.
 - Account deletion is available in-app and through the external account deletion page.
 
 Review the actual SDK behavior and complete the Play Console Data safety form accurately before submission. Do not copy this draft without verifying each answer.
+
+## User-generated content safeguards
+The app hosts public marketplace listings. It includes mandatory Terms of Use acceptance before publishing, separate report actions for listings and advertisers, user blocking and unblocking, and an admin report-review queue. The operator must actively monitor reports and remove prohibited listings or suspend abusive accounts. The policy requires ongoing moderation, not just these UI controls.
 
 ## Assets still required in Play Console
 - App icon (512 × 512 PNG).
