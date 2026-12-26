@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c35">
+  <title>تأكيد حسابك | سوقي في جيبي</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f5f6f8;color:#1b2940;font-family:Tahoma,Arial,sans-serif}.card{width:min(100%,420px);padding:28px;border-radius:22px;background:white;text-align:center;box-shadow:0 18px 50px #17243b14}.mark{margin:auto auto 16px;width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:#101c35;color:#e8bd68;font-size:32px;font-weight:900}.card h1{font-size:22px;margin:8px 0}.card p{font-size:13px;line-height:1.9;color:#718096}.actions{display:grid;gap:10px;margin-top:20px}.btn{display:block;padding:13px 16px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:800}.gold{background:#e8bd68;color:#101c35}.light{background:#edf1f6;color:#101c35}.small{font-size:10px!important;margin-top:18px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">س</div>
+    <h1>تأكيد حساب سوقي في جيبي</h1>
+    <p id="message">جارٍ فتح التطبيق بعد تأكيد بريدك الإلكتروني...</p>
+    <div class="actions hidden" id="fallback">
+      <a class="btn gold" id="open-app" href="#">فتح تطبيق سوقي في جيبي</a>
+      <a class="btn light" id="continue-web" href="#">المتابعة عبر المتصفح</a>
+    </div>
+    <p class="small">إذا لم يكن التطبيق مثبتاً، يمكنك المتابعة من المتصفح.</p>
+  </main>
+  <script>
+    (function () {
+      const deepLink = "com.souqifijaibi.app://auth/callback" + window.location.search + window.location.hash;
+      const fallback = document.getElementById("fallback");
+      const message = document.getElementById("message");
+      document.getElementById("open-app").href = deepLink;
+      document.getElementById("continue-web").href = "./index.html" + window.location.search + window.location.hash;
+      let leftPage = false;
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") leftPage = true;
+      });
+      window.addEventListener("pagehide", () => { leftPage = true; });
+      window.location.href = deepLink;
+      window.setTimeout(() => {
+        if (!leftPage && document.visibilityState === "visible") {
+          message.textContent = "إذا لم يفتح التطبيق تلقائياً، اختر طريقة المتابعة:";
+          fallback.classList.remove("hidden");
+        }
+      }, 1400);
+    })();
+  </script>
+</body>
+</html>
