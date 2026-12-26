@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - design/sudan-market-ui
     paths:
       - 'index.html'
